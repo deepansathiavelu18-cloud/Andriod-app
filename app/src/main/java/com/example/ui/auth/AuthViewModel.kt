@@ -139,7 +139,10 @@ class AuthViewModel(
         }
     }
 
-    fun verifyOtp() {
+    fun verifyOtp(
+        skipRoleForHome: Boolean = false,
+        defaultHomeWorkspace: String = "My Home",
+    ) {
         val awaiting = _uiState.value.authState as? AuthState.AwaitingOtp ?: return
         val code = _uiState.value.otpCode
         if (!PhoneValidation.isValidOtp(code)) {
@@ -155,12 +158,39 @@ class AuthViewModel(
                 onSuccess = { outcome ->
                     when (outcome) {
                         is OtpVerificationOutcome.RoleSelectionRequired -> {
-                            _uiState.update {
-                                it.copy(
-                                    isLoading = false,
-                                    authState = AuthState.SelectingRole(outcome.phoneNumber),
-                                    errorMessage = null,
+                            if (skipRoleForHome) {
+                                authService.completeSignIn(
+                                    phoneNumber = outcome.phoneNumber,
+                                    role = UserRole.MANAGER,
+                                    name = defaultHomeWorkspace,
+                                    shop = defaultHomeWorkspace,
+                                ).fold(
+                                    onSuccess = { profile ->
+                                        _uiState.update {
+                                            it.copy(
+                                                isLoading = false,
+                                                authState = AuthState.Authenticated(profile),
+                                                errorMessage = null,
+                                            )
+                                        }
+                                    },
+                                    onFailure = { error ->
+                                        _uiState.update {
+                                            it.copy(
+                                                isLoading = false,
+                                                errorMessage = error.message ?: "Could not save local session.",
+                                            )
+                                        }
+                                    },
                                 )
+                            } else {
+                                _uiState.update {
+                                    it.copy(
+                                        isLoading = false,
+                                        authState = AuthState.SelectingRole(outcome.phoneNumber),
+                                        errorMessage = null,
+                                    )
+                                }
                             }
                         }
                         is OtpVerificationOutcome.SignedIn -> {

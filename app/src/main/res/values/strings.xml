@@ -1,48 +1,227 @@
 <resources>
-    <string name="app_name">FreshShelf</string>
-    <string name="tagline">Smart Inventory Expiry</string>
+    <string name="app_name">ShelfKeep</string>
+    <string name="tagline">Smart Expiry Helper</string>
 
     <!-- Demo Mode -->
     <string name="demo_mode_label">Demo mode</string>
-    <string name="demo_mode_login_note">Local device login only · No SMS sent · Data stays on this device.</string>
+    <string name="demo_mode_login_note">Works offline on this phone · No SMS sent · Your items stay on this device.</string>
     <string name="demo_otp_hint">Test code: 123456 (no SMS is sent in Demo mode)</string>
-    <string name="cd_demo_badge">Demo mode indicator</string>
+    <string name="cd_demo_badge">Demo mode</string>
+
+    <!-- First-Launch Onboarding -->
+    <string name="onboarding_step_language">Step 1 of 2</string>
+    <string name="onboarding_step_use_type">Step 2 of 2</string>
+    <string name="language_select_title">Choose your language</string>
+    <string name="language_select_subtitle">Pick the language that feels easiest to read. You can change it later in Settings.</string>
+    <string name="language_english_label">English</string>
+    <string name="language_english_desc">Read the app in English</string>
+    <string name="language_tamil_label">தமிழ் (Tamil)</string>
+    <string name="language_tamil_desc">தமிழில் பயன்படுத்தவும்</string>
+    <string name="continue_button">Continue</string>
+
+    <string name="use_type_select_title">Where will you use this app?</string>
+    <string name="use_type_select_subtitle">We will adjust words and categories to fit. You can change this anytime.</string>
+    <string name="use_type_shop_title">Shop</string>
+    <string name="use_type_shop_desc">Grocery, mini-mart, or retail stock</string>
+    <string name="use_type_pharmacy_title">Pharmacy</string>
+    <string name="use_type_pharmacy_desc">Medicines, syrups, and health items</string>
+    <string name="use_type_restaurant_title">Restaurant</string>
+    <string name="use_type_restaurant_desc">Kitchen ingredients, sauces, and prep</string>
+    <string name="use_type_home_title">Home</string>
+    <string name="use_type_home_desc">Fridge, pantry, and family medicines</string>
+
+    <!-- Use-Type Vocabulary -->
+    <string name="vocab_shop_item">Product</string>
+    <string name="vocab_shop_items">Products</string>
+    <string name="vocab_shop_add_item">Add product</string>
+    <string name="vocab_shop_workspace">Shop name (optional)</string>
+    <string name="vocab_shop_default_name">Corner Fresh Mart</string>
+    <string name="vocab_shop_supplier">Supplier (optional)</string>
+    <string name="vocab_shop_location">Shelf or storage (optional)</string>
+    <string name="vocab_shop_manager">Manager</string>
+    <string name="vocab_shop_staff">Staff</string>
+
+    <string name="vocab_pharmacy_item">Medicine</string>
+    <string name="vocab_pharmacy_items">Medicines</string>
+    <string name="vocab_pharmacy_add_item">Add medicine</string>
+    <string name="vocab_pharmacy_workspace">Pharmacy name (optional)</string>
+    <string name="vocab_pharmacy_default_name">Care Pharmacy</string>
+    <string name="vocab_pharmacy_supplier">Distributor (optional)</string>
+    <string name="vocab_pharmacy_location">Rack or fridge (optional)</string>
+    <string name="vocab_pharmacy_manager">Pharmacist</string>
+    <string name="vocab_pharmacy_staff">Assistant</string>
+
+    <string name="vocab_restaurant_item">Ingredient</string>
+    <string name="vocab_restaurant_items">Ingredients</string>
+    <string name="vocab_restaurant_add_item">Add ingredient</string>
+    <string name="vocab_restaurant_workspace">Kitchen name (optional)</string>
+    <string name="vocab_restaurant_default_name">Main Kitchen</string>
+    <string name="vocab_restaurant_supplier">Vendor (optional)</string>
+    <string name="vocab_restaurant_location">Storage area (optional)</string>
+    <string name="vocab_restaurant_manager">Head Chef</string>
+    <string name="vocab_restaurant_staff">Kitchen Staff</string>
+
+    <string name="vocab_home_item">Item</string>
+    <string name="vocab_home_items">Home items</string>
+    <string name="vocab_home_add_item">Add item</string>
+    <string name="vocab_home_workspace">Home name</string>
+    <string name="vocab_home_default_name">My Home</string>
+    <string name="vocab_home_supplier">Brand or store (optional)</string>
+    <string name="vocab_home_location">Where kept (optional)</string>
+    <string name="vocab_home_member">Home</string>
+
+    <!-- Category & Location Suggestion Chips -->
+    <string name="cat_shop_dairy">Dairy</string>
+    <string name="cat_shop_snacks">Snacks</string>
+    <string name="cat_shop_drinks">Drinks</string>
+    <string name="cat_shop_groceries">Groceries</string>
+    <string name="cat_shop_personal">Personal Care</string>
+    <string name="loc_shop_shelf">Front shelf</string>
+    <string name="loc_shop_chiller">Chiller</string>
+    <string name="loc_shop_backroom">Back room</string>
+
+    <string name="cat_pharm_tablets">Tablets</string>
+    <string name="cat_pharm_syrups">Syrups</string>
+    <string name="cat_pharm_first_aid">First Aid</string>
+    <string name="cat_pharm_baby">Baby Care</string>
+    <string name="cat_pharm_vitamins">Vitamins</string>
+    <string name="loc_pharm_rack">Medicine rack</string>
+    <string name="loc_pharm_fridge">Cold fridge</string>
+    <string name="loc_pharm_counter">Counter</string>
+
+    <string name="cat_rest_produce">Produce</string>
+    <string name="cat_rest_dairy">Dairy</string>
+    <string name="cat_rest_sauces">Sauces</string>
+    <string name="cat_rest_spices">Spices</string>
+    <string name="cat_rest_frozen">Frozen</string>
+    <string name="loc_rest_fridge">Prep fridge</string>
+    <string name="loc_rest_freezer">Freezer</string>
+    <string name="loc_rest_dry_store">Dry store</string>
+
+    <string name="cat_home_fridge">Fridge</string>
+    <string name="cat_home_pantry">Pantry</string>
+    <string name="cat_home_frozen">Frozen</string>
+    <string name="cat_home_medicine">Medicines</string>
+    <string name="cat_home_snacks">Snacks</string>
+    <string name="loc_home_fridge">Fridge</string>
+    <string name="loc_home_cupboard">Cupboard</string>
+    <string name="loc_home_freezer">Freezer</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_done">Get started</string>
+    <string name="tutorial_step_format">%1$d of %2$d</string>
+    <string name="tutorial_1_title">Scan in seconds</string>
+    <string name="tutorial_1_body">Use your phone camera to scan a barcode or read a printed expiry date. You can always type instead.</string>
+    <string name="tutorial_2_title">Easy colour + icon status</string>
+    <string name="tutorial_2_body">Every item shows clear text and an icon: Expired (past due), Expiring soon (within 7 days), or Safe.</string>
+    <string name="tutorial_3_title">Fast add &amp; safe undo</string>
+    <string name="tutorial_3_body">Add an item with just name, expiry date, and quantity. Deleted something by mistake? Tap Undo right away.</string>
 
     <!-- Phone Login -->
     <string name="login_title">Sign in with phone</string>
-    <string name="login_subtitle">Enter a 10-digit mobile number to continue to the OTP screen.</string>
+    <string name="login_subtitle">Enter any 10-digit mobile number to open the code screen.</string>
     <string name="phone_number_label">10-digit mobile number</string>
     <string name="phone_number_placeholder">9876543210</string>
     <string name="phone_digit_counter_format">%1$d / 10 digits</string>
-    <string name="continue_to_otp_button">Continue to OTP</string>
-    <string name="error_invalid_phone">Enter a valid 10-digit mobile number.</string>
+    <string name="continue_to_otp_button">Continue to code</string>
+    <string name="error_invalid_phone">Please type all 10 digits of a mobile number.</string>
+    <string name="change_language_link">Language / மொழி</string>
 
     <!-- OTP Verification -->
-    <string name="otp_title">Enter verification code</string>
-    <string name="otp_subtitle_format">Enter the 6-digit test code for %1$s</string>
+    <string name="otp_title">Enter 6-digit code</string>
+    <string name="otp_subtitle_format">Type the test code for %1$s</string>
     <string name="otp_label">6-digit code</string>
     <string name="verify_otp_button">Verify &amp; Continue</string>
-    <string name="verifying_otp_button">Verifying…</string>
+    <string name="verifying_otp_button">Checking…</string>
     <string name="change_number_button">Change number</string>
-    <string name="error_invalid_otp">Invalid code. In Demo mode, enter 123456.</string>
+    <string name="error_invalid_otp">That code did not match. In Demo mode, enter 123456.</string>
 
     <!-- Role Selection -->
     <string name="role_select_title">Choose your role</string>
-    <string name="role_select_subtitle">Pick how you want to test the shop workspace on this device.</string>
+    <string name="role_select_subtitle">Pick who is using this phone today.</string>
     <string name="role_manager_title">Manager</string>
-    <string name="role_manager_desc">Manager session for stock entry on this device.</string>
+    <string name="role_manager_desc">Full tracking on this phone.</string>
     <string name="role_staff_title">Staff</string>
-    <string name="role_staff_desc">Staff session for stock entry on this device.</string>
+    <string name="role_staff_desc">Quick daily stock checks.</string>
     <string name="profile_name_label">Your name (optional)</string>
     <string name="profile_name_placeholder_manager">Demo Manager</string>
     <string name="profile_name_placeholder_staff">Demo Staff</string>
     <string name="profile_shop_label">Shop name (optional)</string>
     <string name="profile_shop_placeholder">Corner Fresh Mart</string>
-    <string name="enter_workspace_button">Enter Workspace</string>
+    <string name="enter_workspace_button">Open Home</string>
     <string name="saving_profile_button">Signing in…</string>
 
     <!-- Session Checking -->
-    <string name="checking_session">Restoring local session…</string>
+    <string name="checking_session">Opening your saved items…</string>
+
+    <!-- Home Screen -->
+    <string name="home_action_scan">Scan</string>
+    <string name="home_action_scan_desc">Use camera barcode</string>
+    <string name="home_action_add">Add item</string>
+    <string name="home_action_add_desc">Quick 1-step form</string>
+    <string name="home_action_expiring">Expiring soon</string>
+    <string name="home_action_expiring_desc">Within 7 days</string>
+    <string name="home_action_all_items">All items</string>
+    <string name="home_action_waste">Waste report</string>
+    <string name="home_status_overview">Status overview</string>
+    <string name="home_recent_items_title">Your items</string>
+    <string name="home_filter_all">All</string>
+    <string name="home_filter_attention">Needs attention</string>
+    <string name="expiring_soon_screen_title">Expiring soon</string>
+    <string name="expiring_soon_screen_subtitle">Expired items and items due within 7 days</string>
+    <string name="expiring_soon_empty_title">Nothing urgent!</string>
+    <string name="expiring_soon_empty_subtitle">All your items have more than 7 days left.</string>
+    <string name="filtered_empty_title">No items in this group</string>
+    <string name="filtered_empty_subtitle">Tap Show all or add a new item.</string>
+    <string name="show_all_button">Show all</string>
+
+    <!-- Expiry Status Badges (Colour + Icon + Text) -->
+    <string name="status_expired">Expired</string>
+    <string name="status_expiring_soon">Expiring soon</string>
+    <string name="status_safe">Safe</string>
+    <string name="status_no_batches">No expiry yet</string>
+    <string name="status_days_ago_format">%1$d day(s) ago</string>
+    <string name="status_today">Today</string>
+    <string name="status_tomorrow">Tomorrow</string>
+    <string name="status_in_days_format">In %1$d days</string>
+
+    <!-- Quick Add Item Screen -->
+    <string name="quick_add_title">Quick add</string>
+    <string name="quick_add_subtitle">Just enter the name, expiry date, and quantity.</string>
+    <string name="quick_add_category_hint">Quick category (optional)</string>
+    <string name="quick_add_more_details">More details (optional)</string>
+    <string name="quick_add_hide_details">Hide extra details</string>
+    <string name="quick_add_expiry_default_hint">Default is 7 days from today. Tap to change or scan.</string>
+    <string name="quick_add_save_button">Save item</string>
+    <string name="cd_decrease_qty">Decrease quantity</string>
+    <string name="cd_increase_qty">Increase quantity</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_language">Language</string>
+    <string name="settings_section_use_type">Use type</string>
+    <string name="settings_section_display">Display &amp; reading</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_text_size_label">Text size</string>
+    <string name="settings_text_normal">Normal</string>
+    <string name="settings_text_large">Large</string>
+    <string name="settings_text_extra_large">Extra large</string>
+    <string name="settings_section_help">Help</string>
+    <string name="settings_replay_tutorial">View quick guide</string>
+    <string name="settings_replay_tutorial_desc">Show the 3-step welcome tips again</string>
+    <string name="settings_logout_desc">Sign out of this phone (saved items stay safe)</string>
+    <string name="cd_settings">Settings</string>
+
+    <!-- Undo Snackbar -->
+    <string name="undo_action">Undo</string>
+    <string name="deleted_item_format">Deleted %1$s</string>
+    <string name="deleted_batch_message">Deleted batch</string>
+    <string name="restored_message">Item restored</string>
 
     <!-- Common -->
     <string name="logout_button">Log out</string>
@@ -55,53 +234,63 @@
     <string name="role_manager">Manager</string>
     <string name="role_staff">Staff</string>
     <string name="cd_back">Go back</string>
-    <string name="cd_app_logo">FreshShelf logo</string>
-    <string name="cd_role_badge">Account role badge</string>
+    <string name="cd_app_logo">ShelfKeep logo</string>
+    <string name="cd_role_badge">Role badge</string>
     <string name="cd_phone_icon">Phone</string>
-    <string name="cd_shop_icon">Shop</string>
-    <string name="cd_person_icon">Person</string>
+    <string name="cd_shop_icon">Place</string>
+    <string name="cd_person_icon">Name</string>
     <string name="cd_sign_out">Log out</string>
-    <string name="cd_selected_role">Selected role</string>
-    <string name="cd_add_product">Add product</string>
+    <string name="cd_selected_role">Selected</string>
+    <string name="cd_add_product">Add item</string>
     <string name="cd_add_batch">Add batch</string>
-    <string name="cd_edit_product">Edit product</string>
-    <string name="cd_delete_product">Delete product</string>
+    <string name="cd_edit_product">Edit item</string>
+    <string name="cd_delete_product">Delete item</string>
     <string name="cd_edit_batch">Edit batch</string>
     <string name="cd_delete_batch">Delete batch</string>
     <string name="cd_calendar">Pick expiry date</string>
-    <string name="cd_empty_products">No products yet</string>
+    <string name="cd_empty_products">No items yet</string>
     <string name="cd_empty_batches">No batches yet</string>
+
+    <!-- Clear Plain-Language Errors -->
+    <string name="error_name_required">Please enter a name for this item.</string>
+    <string name="error_expiry_required">Please pick or scan an expiry date.</string>
+    <string name="error_qty_required">Please enter a quantity (1 or more).</string>
+    <string name="error_qty_negative">Quantity cannot be less than 0.</string>
+    <string name="error_qty_invalid">Please type a number like 1, 2, or 5.</string>
+    <string name="error_cost_negative">Cost cannot be less than 0.</string>
+    <string name="error_cost_invalid">Please type a valid amount like 50 or 12.50.</string>
+    <string name="error_save_failed">Could not save. Please check the fields and try again.</string>
 
     <!-- Phase 1: Stock Entry (Products) -->
     <string name="products_title">Products</string>
-    <string name="products_summary_format">%1$d products · %2$d batches</string>
-    <string name="products_empty_title">No products yet</string>
-    <string name="products_empty_subtitle">Add your first product manually to start recording stock batches on this device.</string>
+    <string name="products_summary_format">%1$d items · %2$d batches</string>
+    <string name="products_empty_title">No items yet</string>
+    <string name="products_empty_subtitle">Tap Scan or Add item to track your first expiry date on this phone.</string>
     <string name="add_product_button">Add Product</string>
-    <string name="edit_product_title">Edit Product</string>
-    <string name="new_product_title">New Product</string>
-    <string name="product_name_label">Product name *</string>
-    <string name="product_name_placeholder">e.g. Whole Milk 1L</string>
+    <string name="edit_product_title">Edit item</string>
+    <string name="new_product_title">New item</string>
+    <string name="product_name_label">Item name *</string>
+    <string name="product_name_placeholder">e.g. Milk 1L</string>
     <string name="product_barcode_label">Barcode (optional)</string>
-    <string name="product_barcode_placeholder">Type barcode manually</string>
-    <string name="product_barcode_helper">Barcode is typed manually for now.</string>
+    <string name="product_barcode_placeholder">Type or scan barcode</string>
+    <string name="product_barcode_helper">Leave empty if the item has no barcode.</string>
     <string name="product_category_label">Category (optional)</string>
     <string name="product_category_placeholder">e.g. Dairy</string>
     <string name="product_supplier_label">Supplier (optional)</string>
     <string name="product_supplier_placeholder">e.g. Valley Creamery</string>
-    <string name="save_product_button">Save Product</string>
-    <string name="delete_product_button">Delete Product</string>
-    <string name="delete_product_dialog_title">Delete product?</string>
-    <string name="delete_product_dialog_message_format">Delete \"%1$s\" and its %2$d batch(es)? This cannot be undone.</string>
+    <string name="save_product_button">Save</string>
+    <string name="delete_product_button">Delete item</string>
+    <string name="delete_product_dialog_title">Delete this item?</string>
+    <string name="delete_product_dialog_message_format">Remove \"%1$s\" and its %2$d batch(es)? You can tap Undo right after.</string>
     <string name="product_no_barcode">No barcode</string>
     <string name="product_batch_count_format">%1$d batch(es)</string>
     <string name="product_total_qty_format">Qty %1$s</string>
-    <string name="product_not_found">Product not found.</string>
+    <string name="product_not_found">Item not found.</string>
 
     <!-- Phase 1: Stock Entry (Batches) -->
     <string name="batches_section_title">Batches</string>
-    <string name="batches_empty_title">No batches recorded</string>
-    <string name="batches_empty_subtitle">Add a batch with its expiry date and quantity.</string>
+    <string name="batches_empty_title">No batches yet</string>
+    <string name="batches_empty_subtitle">Add an expiry date and quantity for this item.</string>
     <string name="add_batch_button">Add Batch</string>
     <string name="new_batch_title">New Batch</string>
     <string name="edit_batch_title">Edit Batch</string>
@@ -111,86 +300,234 @@
     <string name="batch_expiry_label">Expiry date *</string>
     <string name="batch_expiry_placeholder">Select expiry date</string>
     <string name="batch_quantity_label">Quantity *</string>
-    <string name="batch_quantity_placeholder">0</string>
-    <string name="batch_quantity_helper">Must be 0 or greater.</string>
+    <string name="batch_quantity_placeholder">1</string>
+    <string name="batch_quantity_helper">Must be 0 or higher.</string>
     <string name="batch_location_label">Location (optional)</string>
-    <string name="batch_location_placeholder">e.g. Chiller A, Shelf 2</string>
-    <string name="batch_cost_label">Cost (optional)</string>
+    <string name="batch_location_placeholder">e.g. Fridge, Shelf 2</string>
+    <string name="batch_cost_label">Cost per unit (optional)</string>
     <string name="batch_cost_placeholder">0.00</string>
     <string name="save_batch_button">Save Batch</string>
     <string name="delete_batch_button">Delete Batch</string>
-    <string name="delete_batch_dialog_title">Delete batch?</string>
-    <string name="delete_batch_dialog_message_format">Delete batch \"%1$s\" (expiry %2$s)? This cannot be undone.</string>
+    <string name="delete_batch_dialog_title">Delete this batch?</string>
+    <string name="delete_batch_dialog_message_format">Remove batch \"%1$s\" (expiry %2$s)? You can tap Undo right after.</string>
     <string name="batch_expiry_prefix_format">Exp %1$s</string>
-    <string name="batch_location_prefix_format">Loc: %1$s</string>
+    <string name="batch_location_prefix_format">Location: %1$s</string>
     <string name="batch_cost_prefix_format">Cost: %1$s</string>
     <string name="saving_label">Saving…</string>
 
     <!-- Barcode Scanner -->
     <string name="scan_button">Scan</string>
     <string name="scanner_title">Scan barcode</string>
-    <string name="scanner_instruction">Align a barcode inside the frame</string>
+    <string name="scanner_instruction">Line up the barcode inside the box</string>
     <string name="scanner_supported_formats">EAN-13 · EAN-8 · UPC-A · UPC-E · Code 128 · QR · GS1 DataMatrix</string>
-    <string name="scanner_manual_entry_button">Enter manually</string>
-    <string name="scanner_permission_title">Camera permission needed</string>
-    <string name="scanner_permission_body">Camera access is used to scan product barcodes so you can quickly open existing items or add new ones. You can still type barcodes manually without camera access.</string>
+    <string name="scanner_manual_entry_button">Type manually</string>
+    <string name="scanner_permission_title">Camera access needed</string>
+    <string name="scanner_permission_body">We need the camera only to read barcodes. You can still type items manually without turning on the camera.</string>
     <string name="scanner_permission_grant_button">Allow camera</string>
     <string name="scanner_open_settings_button">Open settings</string>
-    <string name="scanner_camera_error">Could not start the camera on this device. You can enter the barcode manually instead.</string>
+    <string name="scanner_camera_error">Could not open the camera. You can type the item manually instead.</string>
     <string name="cd_scan_barcode">Scan barcode</string>
-    <string name="cd_close_scanner">Close scanner</string>
-    <string name="cd_torch_on">Turn flashlight on</string>
-    <string name="cd_torch_off">Turn flashlight off</string>
-    <string name="cd_camera_permission">Camera permission</string>
-    <string name="scanner_autofocus_hint">Auto-reading · Tap to focus</string>
+    <string name="cd_close_scanner">Close camera</string>
+    <string name="cd_torch_on">Turn light on</string>
+    <string name="cd_torch_off">Turn light off</string>
+    <string name="cd_camera_permission">Camera access</string>
+    <string name="scanner_autofocus_hint">Auto-reading · Tap screen to focus</string>
     <string name="scanner_timeout_title">Still looking for a barcode</string>
-    <string name="scanner_timeout_tip_distance">• Move 10–20 cm away from the label</string>
-    <string name="scanner_timeout_tip_steady">• Hold the phone steady and flatten glare</string>
-    <string name="scanner_timeout_tip_torch">• Turn on the torch in low light</string>
-    <string name="scanner_turn_on_torch_button">Turn on torch</string>
+    <string name="scanner_timeout_tip_distance">• Hold the phone 10–20 cm away</string>
+    <string name="scanner_timeout_tip_steady">• Keep steady and avoid glare</string>
+    <string name="scanner_timeout_tip_torch">• Turn on the light in dim rooms</string>
+    <string name="scanner_turn_on_torch_button">Turn on light</string>
     <string name="scanner_take_photo_button">Camera photo</string>
     <string name="scanner_pick_photo_button">From gallery</string>
     <string name="scanner_photo_processing">Reading barcode from photo…</string>
-    <string name="scanner_photo_not_found">No barcode found in that photo. Move 10–20 cm away, hold steady, or enter it manually.</string>
-    <string name="scanner_photo_error">Could not read that photo. Please try another photo or enter the barcode manually.</string>
+    <string name="scanner_photo_not_found">No barcode found in that photo. Try a clearer photo or type manually.</string>
+    <string name="scanner_photo_error">Could not open that photo. Try another photo or type manually.</string>
     <string name="scanner_dismiss_button">Keep scanning</string>
 
     <!-- Expiry Date Scanner -->
     <string name="scan_expiry_date_button">Scan date</string>
     <string name="expiry_scanner_title">Scan expiry date</string>
-    <string name="expiry_scanner_instruction">Align the printed expiry or MFG date inside the box, then tap Read Date</string>
+    <string name="expiry_scanner_instruction">Line up the printed date inside the box, then tap Read date</string>
     <string name="expiry_scanner_formats_hint">DD/MM/YYYY · MM/YYYY · Best before N months from manufacture</string>
     <string name="expiry_read_date_button">Read date</string>
-    <string name="expiry_reading_label">Reading text…</string>
+    <string name="expiry_reading_label">Reading date…</string>
     <string name="expiry_type_manually_button">Type manually</string>
-    <string name="expiry_confirm_title">Confirm expiry date</string>
+    <string name="expiry_confirm_title">Check expiry date</string>
     <string name="expiry_confirm_use_button">Use this date</string>
-    <string name="expiry_rescan_button">Rescan</string>
-    <string name="expiry_detected_text_label">Detected text</string>
+    <string name="expiry_rescan_button">Scan again</string>
+    <string name="expiry_detected_text_label">Text read</string>
     <string name="expiry_rule_label">How it was read</string>
     <string name="expiry_unclear_title">Date unclear</string>
-    <string name="expiry_unclear_default">Could not read a clear expiry date. Please type it manually.</string>
-    <string name="expiry_permission_body">Camera access is used to read printed expiry dates. You can still type or pick the date manually without camera access.</string>
+    <string name="expiry_unclear_default">We could not read a clear date. Please type it so we do not guess wrong.</string>
+    <string name="expiry_permission_body">We need the camera only to read printed expiry dates. You can still pick or type the date manually.</string>
     <string name="cd_scan_expiry_date">Scan expiry date</string>
 
     <!-- Waste Report -->
     <string name="waste_report_title">Waste Report</string>
     <string name="waste_total_qty_label">Wasted quantity</string>
     <string name="waste_total_cost_label">Wasted cost</string>
-    <string name="waste_top_products_title">Top 5 Wasted Products</string>
-    <string name="waste_entries_title">Recorded Waste Entries</string>
-    <string name="waste_empty_title">No waste recorded this month</string>
-    <string name="waste_empty_subtitle">Tap Log waste to record expired or damaged stock from a batch.</string>
-    <string name="waste_missing_cost_note">Some wasted batches had no cost entered and count as 0.00.</string>
+    <string name="waste_top_products_title">Top 5 Wasted Items</string>
+    <string name="waste_entries_title">Recorded Waste</string>
+    <string name="waste_empty_title">No waste this month</string>
+    <string name="waste_empty_subtitle">Tap Log waste to record expired or spoiled items.</string>
+    <string name="waste_missing_cost_note">Some batches had no cost added, so they count as 0.00.</string>
     <string name="waste_log_button">Log waste</string>
-    <string name="waste_dialog_title">Log wasted stock</string>
-    <string name="waste_select_batch_label">Select batch</string>
+    <string name="waste_dialog_title">Record wasted item</string>
+    <string name="waste_select_batch_label">Pick batch</string>
     <string name="waste_quantity_label">Quantity wasted *</string>
-    <string name="waste_no_batches_available">Add a product batch with quantity greater than 0 before logging waste.</string>
+    <string name="waste_no_batches_available">Add an item with quantity above 0 before logging waste.</string>
     <string name="waste_save_button">Record waste</string>
     <string name="waste_entry_qty_cost_format">Qty %1$s · Cost %2$s</string>
-    <string name="waste_product_entries_format">%1$d entry(ies)</string>
+    <string name="waste_product_entries_format">%1$d record(s)</string>
     <string name="cd_waste_report">Open waste report</string>
     <string name="cd_previous_month">Previous month</string>
     <string name="cd_next_month">Next month</string>
+
+    <!-- Shopping & Reorder List -->
+    <string name="shopping_list_title">Shopping list</string>
+    <string name="shopping_list_button">Shopping list</string>
+    <string name="shopping_list_summary_format">%1$d to buy · %2$d done</string>
+    <string name="shopping_list_to_buy">To buy</string>
+    <string name="shopping_list_done">Done</string>
+    <string name="shopping_list_clear_done">Clear done</string>
+    <string name="shopping_list_add_button">Add item</string>
+    <string name="shopping_list_add_title">Add to shopping list</string>
+    <string name="shopping_list_edit_title">Edit shopping item</string>
+    <string name="shopping_list_item_name_label">Item name *</string>
+    <string name="shopping_list_item_name_placeholder">e.g. Sugar 1kg</string>
+    <string name="shopping_list_qty_label">Quantity to buy *</string>
+    <string name="shopping_list_note_label">Note or supplier (optional)</string>
+    <string name="shopping_list_note_placeholder">e.g. Metro supplier</string>
+    <string name="shopping_list_auto_low">Auto · Low stock</string>
+    <string name="shopping_list_auto_out">Auto · Out of stock</string>
+    <string name="shopping_list_empty_title">Nothing to buy yet</string>
+    <string name="shopping_list_empty_subtitle">Low or finished items appear here automatically. You can also tap Add item.</string>
+    <string name="shopping_list_share_empty">Nothing pending on the list.</string>
+    <string name="shopping_list_share_chooser">Share shopping list</string>
+    <string name="cd_share_shopping_list">Share shopping list</string>
+    <string name="cd_edit_shopping_item">Edit item</string>
+    <string name="cd_delete_shopping_item">Delete item</string>
+    <string name="product_min_qty_label">Minimum stock alert (optional)</string>
+    <string name="product_min_qty_placeholder">e.g. 5</string>
+    <string name="product_min_qty_helper">Adds to Shopping list automatically when stock drops below this number.</string>
+    <string name="error_min_qty_negative">Minimum stock cannot be less than 0.</string>
+    <string name="error_min_qty_invalid">Please type a number like 2, 5, or 10.</string>
+
+    <!-- Accuracy & Validation -->
+    <string name="scanner_invalid_check_digit_title">Invalid barcode</string>
+    <string name="scanner_invalid_check_digit_body_format">The check digit for %1$s (%2$s) does not match. Please hold steady and rescan.</string>
+    <string name="scanner_rescan_button">Rescan</string>
+    <string name="product_barcode_check_digit_warning">Check digit looks invalid for EAN/UPC. Please double-check the digits.</string>
+    <string name="expiry_assumed_month_end_badge">Assumed end of month</string>
+    <string name="expiry_assumed_month_end_note">Only month and year were printed, so the last day of that month is used.</string>
+    <string name="cd_expiry_scan_preview">Scanned expiry label photo</string>
+    <string name="error_invalid_calendar_date">That date does not exist on the calendar. Please pick a valid date.</string>
+    <string name="warning_past_expiry">This expiry date is in the past. It will be marked Expired.</string>
+    <string name="warning_duplicate_batch_format">Similar batch already exists (Exp %1$s · Qty %2$s).</string>
+    <string name="warning_save_anyway_title">Please check before saving</string>
+    <string name="warning_save_anyway_button">Save anyway</string>
+    <string name="warning_go_back_button">Go back</string>
+    <string name="status_within_30_days">8–30 days</string>
+    <string name="status_safe_over_30">Safe (31+)</string>
+    <string name="expiring_section_expired">Expired</string>
+    <string name="expiring_section_7_days">Within 7 days</string>
+    <string name="expiring_section_30_days">8 to 30 days</string>
+    <string name="movement_record_button">Record movement</string>
+    <string name="movement_dialog_title">Update stock movement</string>
+    <string name="movement_type_sold">Sold</string>
+    <string name="movement_type_used">Used</string>
+    <string name="movement_type_returned">Returned</string>
+    <string name="movement_type_wasted">Wasted</string>
+    <string name="movement_type_stock_in">Stock in</string>
+    <string name="movement_quantity_label">Quantity *</string>
+    <string name="prediction_title">Waste risk</string>
+    <string name="prediction_estimate_badge">Estimate</string>
+    <string name="prediction_not_enough_data">Not enough data</string>
+    <string name="prediction_not_enough_data_detail_format">Needs at least 14 days of recorded sales history (%1$d/%2$d days recorded).</string>
+    <string name="prediction_estimate_detail_format">Est. %1$s likely leftover · Avg %2$s/day (%3$d days history)</string>
+    <string name="prediction_risk_high">High risk</string>
+    <string name="prediction_risk_medium">Medium risk</string>
+    <string name="prediction_risk_low">Low risk</string>
+
+    <!-- Redesign: Bottom Navigation & Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_nav_scan">Scan barcode</string>
+
+    <!-- Redesign: Home Dashboard -->
+    <string name="home_greeting_format">Hello, %1$s</string>
+    <string name="home_money_at_risk">Money at risk</string>
+    <string name="home_money_at_risk_hint">Expired &amp; 7-day stock value</string>
+    <string name="home_urgent_title">Most urgent items</string>
+    <string name="home_see_all_alerts">See all</string>
+    <string name="home_quick_tools">Quick tools</string>
+    <string name="home_all_safe_title">Everything looks fresh</string>
+    <string name="home_all_safe_subtitle">No expired or soon-expiring items right now. Add stock or scan a barcode anytime.</string>
+    <string name="home_items_count_format">%1$d items</string>
+    <string name="home_summary_expired_sub">Past expiry date</string>
+    <string name="home_summary_soon_sub">Within 7 days</string>
+    <string name="home_add_item_short">Add item</string>
+    <string name="home_cost_missing_short">Add cost to track value</string>
+    <string name="cd_home_hero">ShelfKeep shelf illustration</string>
+
+    <!-- Redesign: Stock Screen (Search, Filters, Sort, Photo) -->
+    <string name="stock_screen_title">Stock</string>
+    <string name="stock_search_placeholder">Search name, barcode, or category…</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="stock_filter_all">All</string>
+    <string name="stock_filter_expired">Expired</string>
+    <string name="stock_filter_soon">7 days</string>
+    <string name="stock_filter_30_days">8–30 days</string>
+    <string name="stock_filter_safe">Safe</string>
+    <string name="stock_sort_label">Sort</string>
+    <string name="stock_sort_title">Sort items by</string>
+    <string name="stock_sort_urgency">Expiry date (soonest first)</string>
+    <string name="stock_sort_name">Name (A–Z)</string>
+    <string name="stock_sort_qty_low">Quantity (low to high)</string>
+    <string name="stock_sort_qty_high">Quantity (high to low)</string>
+    <string name="stock_sort_updated">Recently updated</string>
+    <string name="stock_results_count_format">%1$d shown</string>
+    <string name="stock_search_empty_title">No matching items</string>
+    <string name="stock_search_empty_subtitle">Try a different search word or clear your active filter.</string>
+    <string name="stock_clear_filters">Clear filters</string>
+    <string name="stock_item_exp_format">Exp %1$s</string>
+    <string name="stock_item_qty_format">Qty %1$s</string>
+    <string name="stock_item_no_batch">No expiry added</string>
+    <string name="cd_item_photo">Photo of %1$s</string>
+    <string name="cd_item_placeholder">Default item illustration</string>
+
+    <!-- Optional Item Photo Picker -->
+    <string name="item_photo_label">Item photo (optional)</string>
+    <string name="item_photo_add">Add photo</string>
+    <string name="item_photo_change">Change</string>
+    <string name="item_photo_remove">Remove</string>
+    <string name="item_photo_hint">Helps your team recognize items quickly in Stock.</string>
+
+    <!-- Redesign: Alerts Tab -->
+    <string name="alerts_screen_title">Alerts</string>
+    <string name="alerts_screen_subtitle">Grouped by calendar days with no overlap</string>
+    <string name="alerts_summary_format">%1$d expired · %2$d within 7d · %3$d in 8–30d</string>
+
+    <!-- Redesign: Profile Tab -->
+    <string name="profile_screen_title">Profile</string>
+    <string name="profile_tools_title">Tools &amp; reports</string>
+    <string name="profile_waste_report_desc">Monthly wasted quantity, cost, and top 5 items</string>
+    <string name="profile_shopping_list_desc">Auto-added low stock items and manual list</string>
+    <string name="profile_preferences_title">App preferences</string>
+    <string name="profile_role_manager">Manager</string>
+    <string name="profile_role_staff">Staff</string>
+    <string name="profile_workspace_format">Workspace: %1$s</string>
+
+    <!-- Redesign: Clear Loading, Success & Error States -->
+    <string name="state_loading_stock">Loading your inventory…</string>
+    <string name="state_error_title">Something went wrong</string>
+    <string name="state_retry_button">Try again</string>
+    <string name="state_saved_item_format">Saved \"%1$s\"</string>
+    <string name="state_saved_batch">Batch saved</string>
+    <string name="state_saved_movement">Stock movement recorded</string>
+    <string name="state_dismiss">Dismiss</string>
+    <string name="cd_empty_illustration">Empty shelf illustration</string>
 </resources>

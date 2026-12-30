@@ -7,13 +7,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,31 +30,49 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.R
+import com.example.data.repository.DeleteSnapshot
 import com.example.ui.auth.AuthState
 import com.example.ui.auth.AuthViewModel
 import com.example.ui.auth.OtpVerifyScreen
 import com.example.ui.auth.PhoneLoginScreen
 import com.example.ui.auth.RoleSelectScreen
+import com.example.ui.components.MainTab
+import com.example.ui.onboarding.LanguageSelectScreen
+import com.example.ui.onboarding.TutorialScreen
+import com.example.ui.onboarding.UseTypeSelectScreen
 import com.example.ui.scanner.BarcodeScannerScreen
 import com.example.ui.scanner.ExpiryDateScannerScreen
+import com.example.ui.settings.SettingsScreen
+import com.example.ui.settings.SettingsViewModel
+import com.example.ui.shopping.ShoppingListScreen
+import com.example.ui.shopping.ShoppingListViewModel
 import com.example.ui.stock.BatchFormScreen
+import com.example.ui.stock.ExpiringSoonScreen
 import com.example.ui.stock.ProductDetailScreen
 import com.example.ui.stock.ProductFormScreen
-import com.example.ui.stock.ProductListScreen
+import com.example.ui.stock.QuickAddItemScreen
 import com.example.ui.stock.StockViewModel
 import com.example.ui.waste.WasteReportScreen
 import com.example.ui.waste.WasteReportViewModel
 
 object FreshShelfRoutes {
     const val SPLASH = "splash"
+    const val ONBOARDING_LANGUAGE = "onboarding_language"
+    const val ONBOARDING_USE_TYPE = "onboarding_use_type"
+    const val TUTORIAL = "tutorial"
+
     const val LOGIN_PHONE = "login_phone"
     const val LOGIN_OTP = "login_otp"
     const val ROLE_SELECT = "role_select"
 
     const val PRODUCTS_LIST = "products_list"
+    const val EXPIRING_SOON = "expiring_soon"
+    const val QUICK_ADD = "quick_add"
+    const val SETTINGS = "settings"
     const val BARCODE_SCANNER = "barcode_scanner"
     const val EXPIRY_SCANNER = "expiry_scanner"
     const val WASTE_REPORT = "waste_report"
+    const val SHOPPING_LIST = "shopping_list"
     const val PRODUCT_NEW = "product_new"
     const val PRODUCT_EDIT = "product_edit/{productId}"
     const val PRODUCT_DETAIL = "product_detail/{productId}"
@@ -65,56 +90,130 @@ fun FreshShelfNavHost(
     authViewModel: AuthViewModel,
     stockViewModel: StockViewModel,
     wasteReportViewModel: WasteReportViewModel,
+    shoppingListViewModel: ShoppingListViewModel,
+    settingsViewModel: SettingsViewModel,
 ) {
     val authUiState by authViewModel.uiState.collectAsStateWithLifecycle()
+    val preferences by settingsViewModel.preferences.collectAsStateWithLifecycle()
     val products by stockViewModel.products.collectAsStateWithLifecycle()
+    val isStockLoading by stockViewModel.isLoading.collectAsStateWithLifecycle()
+    val stockErrorMessage by stockViewModel.errorMessage.collectAsStateWithLifecycle()
+    val stockSuccessMessage by stockViewModel.successMessage.collectAsStateWithLifecycle()
     val productForm by stockViewModel.productForm.collectAsStateWithLifecycle()
     val batchForm by stockViewModel.batchForm.collectAsStateWithLifecycle()
+    val quickAddForm by stockViewModel.quickAddForm.collectAsStateWithLifecycle()
+    val pendingUndo by stockViewModel.pendingUndo.collectAsStateWithLifecycle()
     val selectedMonth by wasteReportViewModel.selectedMonth.collectAsStateWithLifecycle()
     val wasteReport by wasteReportViewModel.report.collectAsStateWithLifecycle()
     val availableBatches by wasteReportViewModel.availableBatches.collectAsStateWithLifecycle()
     val wasteLogDialog by wasteReportViewModel.logDialog.collectAsStateWithLifecycle()
+    val shoppingItems by shoppingListViewModel.items.collectAsStateWithLifecycle()
+    val shoppingPendingCount by shoppingListViewModel.pendingCount.collectAsStateWithLifecycle()
+    val shoppingDialog by shoppingListViewModel.dialogState.collectAsStateWithLifecycle()
 
     val navController = rememberNavController()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val localizedContext = LocalContext.current
+    var currentTab by rememberSaveable { mutableStateOf(MainTab.HOME) }
 
-    val authRootRoute = when (authUiState.authState) {
+    // Global Undo Snackbar handler for product & batch deletes
+    LaunchedEffect(pendingUndo) {
+        val snapshot = pendingUndo ?: return@LaunchedEffect
+        val message = when (snapshot) {
+            is DeleteSnapshot.Product ->
+                localizedContext.getString(R.string.deleted_item_format, snapshot.product.name)
+            is DeleteSnapshot.Batch ->
+                localizedContext.getString(R.string.deleted_batch_message)
+        }
+        val undoLabel = localizedContext.getString(R.string.undo_action)
+        val result = snackbarHostState.showSnackbar(
+            message = message,
+            actionLabel = undoLabel,
+            duration = SnackbarDuration.Long,
+        )
+        if (result == SnackbarResult.ActionPerformed) {
+            stockViewModel.undoLastDelete()
+        } else {
+            stockViewModel.dismissUndo()
+        }
+    }
+
+    // Global Success Snackbar handler for saves and recorded movements
+    LaunchedEffect(stockSuccessMessage) {
+        val msg = stockSuccessMessage ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(
+            message = msg,
+            duration = SnackbarDuration.Short,
+        )
+        stockViewModel.dismissSuccess()
+    }
+
+    val rootRoute = when (authUiState.authState) {
         AuthState.CheckingSession -> FreshShelfRoutes.SPLASH
-        AuthState.Unauthenticated -> FreshShelfRoutes.LOGIN_PHONE
+        AuthState.Unauthenticated -> {
+            if (!preferences.hasCompletedOnboarding) FreshShelfRoutes.ONBOARDING_LANGUAGE
+            else FreshShelfRoutes.LOGIN_PHONE
+        }
         is AuthState.AwaitingOtp -> FreshShelfRoutes.LOGIN_OTP
         is AuthState.SelectingRole -> FreshShelfRoutes.ROLE_SELECT
-        is AuthState.Authenticated -> FreshShelfRoutes.PRODUCTS_LIST
+        is AuthState.Authenticated -> {
+            if (!preferences.hasSeenTutorial) FreshShelfRoutes.TUTORIAL
+            else FreshShelfRoutes.PRODUCTS_LIST
+        }
     }
 
     LaunchedEffect(authUiState.authState) {
         val authenticated = authUiState.authState as? AuthState.Authenticated
         if (authenticated != null) {
-            stockViewModel.setShop(authenticated.profile.shop)
+            stockViewModel.setSessionContext(
+                shop = authenticated.profile.shop,
+                userId = authenticated.profile.id,
+            )
+            shoppingListViewModel.setShop(authenticated.profile.shop)
             wasteReportViewModel.setSessionContext(
                 shop = authenticated.profile.shop,
                 userId = authenticated.profile.id,
             )
         } else {
-            stockViewModel.setShop("")
+            stockViewModel.setSessionContext(shop = "", userId = "")
+            shoppingListViewModel.setShop("")
             wasteReportViewModel.setSessionContext(shop = "", userId = "")
         }
     }
 
-    LaunchedEffect(authRootRoute) {
+    // Automatically add items that are finished or below their minimum quantity
+    LaunchedEffect(products) {
+        shoppingListViewModel.syncWithStock(products)
+    }
+
+    LaunchedEffect(rootRoute) {
         val currentRoute = navController.currentDestination?.route
+        val isOnboardingSubRoute = currentRoute == FreshShelfRoutes.ONBOARDING_LANGUAGE ||
+            currentRoute == FreshShelfRoutes.ONBOARDING_USE_TYPE
         val isStockSubRoute = currentRoute == FreshShelfRoutes.BARCODE_SCANNER ||
             currentRoute == FreshShelfRoutes.EXPIRY_SCANNER ||
             currentRoute == FreshShelfRoutes.WASTE_REPORT ||
+            currentRoute == FreshShelfRoutes.SHOPPING_LIST ||
+            currentRoute == FreshShelfRoutes.EXPIRING_SOON ||
+            currentRoute == FreshShelfRoutes.QUICK_ADD ||
+            currentRoute == FreshShelfRoutes.SETTINGS ||
             currentRoute == FreshShelfRoutes.PRODUCT_NEW ||
             currentRoute == FreshShelfRoutes.PRODUCT_EDIT ||
             currentRoute == FreshShelfRoutes.PRODUCT_DETAIL ||
             currentRoute == FreshShelfRoutes.BATCH_NEW ||
             currentRoute == FreshShelfRoutes.BATCH_EDIT
 
-        if (authRootRoute == FreshShelfRoutes.PRODUCTS_LIST && isStockSubRoute) {
+        if (rootRoute == FreshShelfRoutes.LOGIN_PHONE && isOnboardingSubRoute) {
             return@LaunchedEffect
         }
-        if (currentRoute != authRootRoute) {
-            navController.navigate(authRootRoute) {
+        if (rootRoute == FreshShelfRoutes.ONBOARDING_LANGUAGE && isOnboardingSubRoute) {
+            return@LaunchedEffect
+        }
+        if (rootRoute == FreshShelfRoutes.PRODUCTS_LIST && isStockSubRoute) {
+            return@LaunchedEffect
+        }
+        if (currentRoute != rootRoute) {
+            navController.navigate(rootRoute) {
                 popUpTo(navController.graph.id) { inclusive = true }
                 launchSingleTop = true
             }
@@ -129,22 +228,67 @@ fun FreshShelfNavHost(
             SessionCheckScreen()
         }
 
+        composable(FreshShelfRoutes.ONBOARDING_LANGUAGE) {
+            LanguageSelectScreen(
+                selectedLanguage = preferences.language,
+                onSelectLanguage = settingsViewModel::setLanguage,
+                onContinue = {
+                    if (preferences.hasCompletedOnboarding) {
+                        navController.popBackStack()
+                    } else {
+                        navController.navigate(FreshShelfRoutes.ONBOARDING_USE_TYPE)
+                    }
+                },
+            )
+        }
+
+        composable(FreshShelfRoutes.ONBOARDING_USE_TYPE) {
+            UseTypeSelectScreen(
+                selectedUseType = preferences.useType,
+                onSelectUseType = settingsViewModel::setUseType,
+                onContinue = {
+                    settingsViewModel.completeOnboarding()
+                    navController.navigate(FreshShelfRoutes.LOGIN_PHONE) {
+                        popUpTo(FreshShelfRoutes.ONBOARDING_LANGUAGE) { inclusive = true }
+                    }
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(FreshShelfRoutes.TUTORIAL) {
+            TutorialScreen(
+                onFinish = {
+                    settingsViewModel.completeTutorial()
+                },
+            )
+        }
+
         composable(FreshShelfRoutes.LOGIN_PHONE) {
             PhoneLoginScreen(
                 uiState = authUiState,
                 onPhoneNumberChanged = authViewModel::onPhoneNumberChanged,
                 onContinueToOtp = authViewModel::requestOtp,
+                onOpenLanguageSelect = {
+                    navController.navigate(FreshShelfRoutes.ONBOARDING_LANGUAGE)
+                },
             )
         }
 
         composable(FreshShelfRoutes.LOGIN_OTP) {
             val awaiting = authUiState.authState as? AuthState.AwaitingOtp
+            val homeDefaultName = stringResource(R.string.vocab_home_default_name)
             if (awaiting != null) {
                 OtpVerifyScreen(
                     phoneNumber = awaiting.phoneNumber,
                     uiState = authUiState,
                     onOtpChanged = authViewModel::onOtpCodeChanged,
-                    onVerifyOtp = authViewModel::verifyOtp,
+                    onVerifyOtp = {
+                        authViewModel.verifyOtp(
+                            skipRoleForHome = preferences.useType.skipsRoleSelection,
+                            defaultHomeWorkspace = homeDefaultName,
+                        )
+                    },
                     onChangeNumber = authViewModel::changePhoneNumber,
                 )
             }
@@ -159,6 +303,7 @@ fun FreshShelfNavHost(
                     onShopChanged = authViewModel::onShopNameChanged,
                     onContinue = authViewModel::completeRoleSelection,
                     onBack = authViewModel::backToOtp,
+                    useType = preferences.useType,
                 )
             }
         }
@@ -166,16 +311,25 @@ fun FreshShelfNavHost(
         composable(FreshShelfRoutes.PRODUCTS_LIST) {
             val authenticated = authUiState.authState as? AuthState.Authenticated
             if (authenticated != null) {
-                ProductListScreen(
+                MainShellScreen(
+                    currentTab = currentTab,
+                    onSelectTab = { currentTab = it },
                     profile = authenticated.profile,
                     isDemoMode = authUiState.isDemoMode,
+                    preferences = preferences,
                     products = products,
+                    isLoading = isStockLoading,
+                    errorMessage = stockErrorMessage,
+                    shoppingPendingCount = shoppingPendingCount,
+                    snackbarHostState = snackbarHostState,
+                    onRetryLoad = stockViewModel::retryLoad,
+                    onDismissError = stockViewModel::dismissError,
                     onScanBarcode = {
                         navController.navigate(FreshShelfRoutes.BARCODE_SCANNER)
                     },
                     onAddProduct = {
-                        stockViewModel.startNewProduct()
-                        navController.navigate(FreshShelfRoutes.PRODUCT_NEW)
+                        stockViewModel.startQuickAdd()
+                        navController.navigate(FreshShelfRoutes.QUICK_ADD)
                     },
                     onOpenProduct = { productId ->
                         navController.navigate(FreshShelfRoutes.productDetail(productId))
@@ -190,9 +344,76 @@ fun FreshShelfNavHost(
                     onOpenWasteReport = {
                         navController.navigate(FreshShelfRoutes.WASTE_REPORT)
                     },
+                    onOpenShoppingList = {
+                        navController.navigate(FreshShelfRoutes.SHOPPING_LIST)
+                    },
+                    onSelectLanguage = settingsViewModel::setLanguage,
+                    onSelectUseType = settingsViewModel::setUseType,
+                    onSelectThemeMode = settingsViewModel::setThemeMode,
+                    onSelectTextScaleMode = settingsViewModel::setTextScaleMode,
+                    onReplayTutorial = settingsViewModel::replayTutorial,
                     onSignOut = authViewModel::signOut,
                 )
             }
+        }
+
+        composable(FreshShelfRoutes.EXPIRING_SOON) {
+            ExpiringSoonScreen(
+                products = products,
+                snackbarHostState = snackbarHostState,
+                onOpenProduct = { productId ->
+                    navController.navigate(FreshShelfRoutes.productDetail(productId))
+                },
+                onDeleteProduct = { productId ->
+                    stockViewModel.deleteProduct(productId) {}
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(FreshShelfRoutes.QUICK_ADD) {
+            QuickAddItemScreen(
+                useType = preferences.useType,
+                formState = quickAddForm,
+                onNameChanged = stockViewModel::onQuickNameChanged,
+                onExpiryDateSelected = stockViewModel::onQuickExpiryChanged,
+                onScanExpiryDate = {
+                    stockViewModel.expiryScanTarget = StockViewModel.ExpiryScanTarget.QUICK_ADD
+                    navController.navigate(FreshShelfRoutes.EXPIRY_SCANNER)
+                },
+                onQuantityChanged = stockViewModel::onQuickQuantityChanged,
+                onStepQuantity = stockViewModel::stepQuickQuantity,
+                onCategoryChanged = stockViewModel::onQuickCategoryChanged,
+                onBarcodeChanged = stockViewModel::onQuickBarcodeChanged,
+                onSupplierChanged = stockViewModel::onQuickSupplierChanged,
+                onBatchNumberChanged = stockViewModel::onQuickBatchNumberChanged,
+                onLocationChanged = stockViewModel::onQuickLocationChanged,
+                onCostChanged = stockViewModel::onQuickCostChanged,
+                onMinQtyChanged = stockViewModel::onQuickMinQtyChanged,
+                onPhotoChanged = stockViewModel::onQuickPhotoChanged,
+                onToggleMoreDetails = stockViewModel::toggleQuickMoreDetails,
+                onSave = {
+                    stockViewModel.saveQuickItem {
+                        navController.popBackStack()
+                    }
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable(FreshShelfRoutes.SETTINGS) {
+            SettingsScreen(
+                preferences = preferences,
+                onSelectLanguage = settingsViewModel::setLanguage,
+                onSelectUseType = settingsViewModel::setUseType,
+                onSelectThemeMode = settingsViewModel::setThemeMode,
+                onSelectTextScaleMode = settingsViewModel::setTextScaleMode,
+                onReplayTutorial = {
+                    settingsViewModel.replayTutorial()
+                },
+                onSignOut = authViewModel::signOut,
+                onBack = { navController.popBackStack() },
+            )
         }
 
         composable(FreshShelfRoutes.BARCODE_SCANNER) {
@@ -213,8 +434,8 @@ fun FreshShelfNavHost(
                 },
                 onManualEntry = {
                     navController.popBackStack()
-                    stockViewModel.startNewProduct()
-                    navController.navigate(FreshShelfRoutes.PRODUCT_NEW)
+                    stockViewModel.startQuickAdd()
+                    navController.navigate(FreshShelfRoutes.QUICK_ADD)
                 },
                 onClose = { navController.popBackStack() },
             )
@@ -222,8 +443,8 @@ fun FreshShelfNavHost(
 
         composable(FreshShelfRoutes.EXPIRY_SCANNER) {
             ExpiryDateScannerScreen(
-                onDateConfirmed = { isoDate ->
-                    stockViewModel.onBatchExpiryChanged(isoDate)
+                onDateConfirmed = { isoDate, isMonthEndAssumed ->
+                    stockViewModel.applyScannedExpiryDate(isoDate, isMonthEndAssumed)
                     navController.popBackStack()
                 },
                 onManualEntry = { navController.popBackStack() },
@@ -247,6 +468,24 @@ fun FreshShelfNavHost(
             )
         }
 
+        composable(FreshShelfRoutes.SHOPPING_LIST) {
+            ShoppingListScreen(
+                items = shoppingItems,
+                dialogState = shoppingDialog,
+                onStartAddItem = shoppingListViewModel::startAddItem,
+                onStartEditItem = shoppingListViewModel::startEditItem,
+                onDialogNameChanged = shoppingListViewModel::onDialogNameChanged,
+                onDialogQuantityChanged = shoppingListViewModel::onDialogQuantityChanged,
+                onStepDialogQuantity = shoppingListViewModel::stepDialogQuantity,
+                onDialogNoteChanged = shoppingListViewModel::onDialogNoteChanged,
+                onSaveDialogItem = shoppingListViewModel::saveDialogItem,
+                onToggleChecked = shoppingListViewModel::toggleChecked,
+                onDeleteItem = shoppingListViewModel::deleteItem,
+                onClearChecked = shoppingListViewModel::clearChecked,
+                onBack = { navController.popBackStack() },
+            )
+        }
+
         composable(FreshShelfRoutes.PRODUCT_NEW) {
             ProductFormScreen(
                 formState = productForm,
@@ -254,6 +493,8 @@ fun FreshShelfNavHost(
                 onBarcodeChanged = stockViewModel::onProductBarcodeChanged,
                 onCategoryChanged = stockViewModel::onProductCategoryChanged,
                 onSupplierChanged = stockViewModel::onProductSupplierChanged,
+                onMinQtyChanged = stockViewModel::onProductMinQtyChanged,
+                onPhotoChanged = stockViewModel::onProductPhotoChanged,
                 onSave = {
                     stockViewModel.saveProduct { saved ->
                         navController.popBackStack()
@@ -284,6 +525,8 @@ fun FreshShelfNavHost(
                 onBarcodeChanged = stockViewModel::onProductBarcodeChanged,
                 onCategoryChanged = stockViewModel::onProductCategoryChanged,
                 onSupplierChanged = stockViewModel::onProductSupplierChanged,
+                onMinQtyChanged = stockViewModel::onProductMinQtyChanged,
+                onPhotoChanged = stockViewModel::onProductPhotoChanged,
                 onSave = {
                     stockViewModel.saveProduct {
                         navController.popBackStack()
@@ -305,9 +548,14 @@ fun FreshShelfNavHost(
             val productId = backStackEntry.arguments?.getString("productId").orEmpty()
             val detailFlow = remember(productId) { stockViewModel.observeProductDetail(productId) }
             val productDetail by detailFlow.collectAsStateWithLifecycle()
+            val movementsFlow = remember(productId) { stockViewModel.observeMovementsForProduct(productId) }
+            val productMovements by movementsFlow.collectAsStateWithLifecycle()
 
             ProductDetailScreen(
                 productWithBatches = productDetail,
+                movements = productMovements,
+                onRecordMovement = stockViewModel::recordMovement,
+                snackbarHostState = snackbarHostState,
                 onBack = { navController.popBackStack() },
                 onEditProduct = {
                     productDetail?.product?.let { product ->
@@ -358,6 +606,7 @@ fun FreshShelfNavHost(
                     }
                 },
                 onScanExpiryDate = {
+                    stockViewModel.expiryScanTarget = StockViewModel.ExpiryScanTarget.BATCH_FORM
                     navController.navigate(FreshShelfRoutes.EXPIRY_SCANNER)
                 },
                 onBack = { navController.popBackStack() },
@@ -391,6 +640,7 @@ fun FreshShelfNavHost(
                     }
                 },
                 onScanExpiryDate = {
+                    stockViewModel.expiryScanTarget = StockViewModel.ExpiryScanTarget.BATCH_FORM
                     navController.navigate(FreshShelfRoutes.EXPIRY_SCANNER)
                 },
                 onDelete = {

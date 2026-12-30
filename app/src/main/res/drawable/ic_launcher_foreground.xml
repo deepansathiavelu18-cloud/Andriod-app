@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_freshshelf_fg_cropped"
+        android:drawable="@drawable/ic_shelfkeep_fg"
         android:gravity="center" />
 </layer-list>

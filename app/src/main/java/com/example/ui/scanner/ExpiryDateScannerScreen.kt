@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.hardware.camera2.CaptureRequest
 import android.net.Uri
 import android.provider.Settings
@@ -29,6 +31,7 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -88,6 +91,9 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -118,7 +124,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 @Composable
 fun ExpiryDateScannerScreen(
-    onDateConfirmed: (String) -> Unit,
+    onDateConfirmed: (isoDate: String, isMonthEndAssumed: Boolean) -> Unit,
     onManualEntry: () -> Unit,
     onClose: () -> Unit,
 ) {
@@ -135,6 +141,7 @@ fun ExpiryDateScannerScreen(
 
     var isReading by remember { mutableStateOf(false) }
     var parseResult by remember { mutableStateOf<ExpiryParseResult?>(null) }
+    var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var pendingCaptureFile by remember { mutableStateOf<File?>(null) }
 
     val handleRecognizedText: (String) -> Unit = remember(context) {
@@ -151,6 +158,7 @@ fun ExpiryDateScannerScreen(
     val decodeFromUri: (Uri, File?) -> Unit = { uri, tempFile ->
         isReading = true
         parseResult = null
+        previewBitmap = decodeThumbnailBitmap(context, uri)
         runCatching {
             val image = InputImage.fromFilePath(context, uri)
             textRecognizer.process(image)
@@ -258,7 +266,10 @@ fun ExpiryDateScannerScreen(
                 textRecognizer = textRecognizer,
                 isReading = isReading,
                 isDialogOpen = parseResult != null,
-                onStartReading = { isReading = true },
+                onStartReading = { snapshot ->
+                    previewBitmap = snapshot
+                    isReading = true
+                },
                 onTextRead = handleRecognizedText,
                 onReadError = {
                     isReading = false
@@ -320,9 +331,10 @@ fun ExpiryDateScannerScreen(
         }
     }
 
-    // Confirmation or Unclear dialogs
+    // Confirmation or Unclear dialogs (with photo thumbnail side-by-side next to scanned date)
     when (val result = parseResult) {
         is ExpiryParseResult.Clear -> {
+            val statusColors = com.example.ui.theme.LocalStatusColors.current
             AlertDialog(
                 onDismissRequest = { parseResult = null },
                 icon = {
@@ -335,22 +347,79 @@ fun ExpiryDateScannerScreen(
                 title = { Text(stringResource(R.string.expiry_confirm_title)) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Surface(
-                            shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                        // Photo thumbnail next to scanned DD/MM/YYYY date
+                        Row(
                             modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(
-                                text = StockFormatters.formatDisplayDate(result.isoDate),
-                                style = MaterialTheme.typography.headlineSmall.copy(
-                                    fontFamily = JetBrainsMono,
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(vertical = 12.dp, horizontal = 14.dp),
-                            )
+                            previewBitmap?.let { bmp ->
+                                Image(
+                                    bitmap = bmp.asImageBitmap(),
+                                    contentDescription = stringResource(R.string.cd_expiry_scan_preview),
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(88.dp)
+                                        .clip(MaterialTheme.shapes.medium)
+                                        .border(1.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.medium)
+                                        .testTag("expiry_preview_thumbnail"),
+                                )
+                            }
+                            Surface(
+                                shape = MaterialTheme.shapes.medium,
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 10.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(
+                                        text = StockFormatters.formatDisplayDate(result.isoDate),
+                                        style = MaterialTheme.typography.titleLarge.copy(
+                                            fontFamily = JetBrainsMono,
+                                            fontWeight = FontWeight.Bold,
+                                        ),
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                    Text(
+                                        text = "DD/MM/YYYY",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMono),
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                                    )
+                                }
+                            }
                         }
+
+                        if (result.isMonthEndAssumed) {
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = statusColors.soonBg,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .border(1.dp, statusColors.soonFg.copy(alpha = 0.4f), MaterialTheme.shapes.small)
+                                    .testTag("expiry_assumed_month_end_banner"),
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.expiry_assumed_month_end_badge),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = statusColors.soonFg,
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.expiry_assumed_month_end_note),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = statusColors.soonFg,
+                                    )
+                                }
+                            }
+                        }
+
                         Text(
                             text = "${stringResource(R.string.expiry_rule_label)}: ${result.explanation}",
                             style = MaterialTheme.typography.bodySmall,
@@ -367,7 +436,7 @@ fun ExpiryDateScannerScreen(
                     Button(
                         onClick = {
                             parseResult = null
-                            onDateConfirmed(result.isoDate)
+                            onDateConfirmed(result.isoDate, result.isMonthEndAssumed)
                         },
                         modifier = Modifier.testTag("confirm_scanned_expiry_button"),
                     ) {
@@ -377,7 +446,10 @@ fun ExpiryDateScannerScreen(
                 dismissButton = {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         TextButton(
-                            onClick = { parseResult = null },
+                            onClick = {
+                                parseResult = null
+                                previewBitmap = null
+                            },
                             modifier = Modifier.testTag("rescan_expiry_button"),
                         ) {
                             Text(stringResource(R.string.expiry_rescan_button))
@@ -385,6 +457,7 @@ fun ExpiryDateScannerScreen(
                         TextButton(
                             onClick = {
                                 parseResult = null
+                                previewBitmap = null
                                 onManualEntry()
                             },
                             modifier = Modifier.testTag("manual_expiry_from_dialog_button"),
@@ -409,6 +482,18 @@ fun ExpiryDateScannerScreen(
                 title = { Text(stringResource(R.string.expiry_unclear_title)) },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        previewBitmap?.let { bmp ->
+                            Image(
+                                bitmap = bmp.asImageBitmap(),
+                                contentDescription = stringResource(R.string.cd_expiry_scan_preview),
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(100.dp)
+                                    .clip(MaterialTheme.shapes.medium)
+                                    .border(1.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.medium),
+                            )
+                        }
                         Text(
                             text = result.reason,
                             style = MaterialTheme.typography.bodyMedium,
@@ -434,6 +519,7 @@ fun ExpiryDateScannerScreen(
                     Button(
                         onClick = {
                             parseResult = null
+                            previewBitmap = null
                             onManualEntry()
                         },
                         modifier = Modifier.testTag("unclear_type_manually_button"),
@@ -443,7 +529,10 @@ fun ExpiryDateScannerScreen(
                 },
                 dismissButton = {
                     TextButton(
-                        onClick = { parseResult = null },
+                        onClick = {
+                            parseResult = null
+                            previewBitmap = null
+                        },
                         modifier = Modifier.testTag("rescan_expiry_button"),
                     ) {
                         Text(stringResource(R.string.expiry_rescan_button))
@@ -462,7 +551,7 @@ private fun ExpiryCameraPreview(
     textRecognizer: TextRecognizer,
     isReading: Boolean,
     isDialogOpen: Boolean,
-    onStartReading: () -> Unit,
+    onStartReading: (Bitmap?) -> Unit,
     onTextRead: (String) -> Unit,
     onReadError: () -> Unit,
     onTakePhoto: () -> Unit,
@@ -695,7 +784,8 @@ private fun ExpiryCameraPreview(
                 Button(
                     onClick = {
                         if (!isReading && !isDialogOpen && captureRequested.compareAndSet(false, true)) {
-                            onStartReading()
+                            val snapshot = runCatching { previewView.bitmap }.getOrNull()
+                            onStartReading(snapshot)
                         }
                     },
                     enabled = !isReading && !isDialogOpen,
@@ -920,6 +1010,18 @@ private fun ExpiryPermissionFallback(
         }
     }
 }
+
+private fun decodeThumbnailBitmap(context: Context, uri: Uri): Bitmap? = runCatching {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+    val maxDim = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
+    var sampleSize = 1
+    while (maxDim / sampleSize > 512) {
+        sampleSize *= 2
+    }
+    val opts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+    context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
+}.getOrNull()
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this

@@ -9,6 +9,7 @@ sealed interface ExpiryParseResult {
         val isoDate: String,
         val explanation: String,
         val matchedText: String,
+        val isMonthEndAssumed: Boolean = false,
     ) : ExpiryParseResult
 
     data class Unclear(
@@ -153,10 +154,12 @@ object ExpiryDateParser {
                 else -> if (amount == 1) "year" else "years"
             }
             val mfgDisplay = StockFormatters.formatDisplayDate(mfg.isoDate)
+            val assumedNote = if (mfg.isMonthYearOnly) " (assumed end of month)" else ""
             return ExpiryParseResult.Clear(
                 isoDate = computedIso,
-                explanation = "Best before $amount $unitLabel from $mfgDisplay (MFG)",
+                explanation = "Best before $amount $unitLabel from $mfgDisplay (MFG)$assumedNote",
                 matchedText = "${relativeMatch.value.trim()} · ${mfg.matchedText}",
+                isMonthEndAssumed = mfg.isMonthYearOnly,
             )
         }
 
@@ -184,6 +187,7 @@ object ExpiryDateParser {
                     isoDate = match.isoDate,
                     explanation = match.formatDescription,
                     matchedText = match.matchedText,
+                    isMonthEndAssumed = match.isMonthYearOnly,
                 )
             }
             distinctValid.size > 1 -> {
@@ -307,7 +311,7 @@ object ExpiryDateParser {
                     CandidateDate(
                         isoDate = formatIso(year, month, lastDay),
                         matchedText = match.value.trim(),
-                        formatDescription = "Month/Year format — set to last day of month",
+                        formatDescription = "Month/Year only — assumed last day of month",
                         isMonthYearOnly = true,
                     )
                 )
@@ -326,7 +330,7 @@ object ExpiryDateParser {
                     CandidateDate(
                         isoDate = formatIso(year, month, lastDay),
                         matchedText = match.value.trim(),
-                        formatDescription = "MM/YYYY format — set to last day of month",
+                        formatDescription = "MM/YYYY only — assumed last day of month",
                         isMonthYearOnly = true,
                     )
                 )

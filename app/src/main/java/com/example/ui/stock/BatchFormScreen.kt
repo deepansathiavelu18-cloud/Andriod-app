@@ -90,6 +90,7 @@ fun BatchFormScreen(
     val isEditing = formState.existingId != null
     var showDatePicker by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var showWarningsConfirm by remember { mutableStateOf(false) }
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -274,6 +275,58 @@ fun BatchFormScreen(
                             }
                         }
 
+                        if (formState.isMonthEndAssumed) {
+                            val statusColors = com.example.ui.theme.LocalStatusColors.current
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = statusColors.soonBg,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(
+                                    text = "${stringResource(R.string.expiry_assumed_month_end_badge)}: ${stringResource(R.string.expiry_assumed_month_end_note)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = statusColors.soonFg,
+                                    modifier = Modifier.padding(10.dp),
+                                )
+                            }
+                        }
+
+                        if (formState.pastExpiryWarning) {
+                            val statusColors = com.example.ui.theme.LocalStatusColors.current
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = statusColors.expiredBg,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("batch_past_expiry_warning"),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.warning_past_expiry),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = statusColors.expiredFg,
+                                    modifier = Modifier.padding(10.dp),
+                                )
+                            }
+                        }
+
+                        formState.duplicateBatchWarning?.let { dupMsg ->
+                            val statusColors = com.example.ui.theme.LocalStatusColors.current
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = statusColors.soonBg,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("batch_duplicate_warning"),
+                            ) {
+                                Text(
+                                    text = dupMsg,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = statusColors.soonFg,
+                                    modifier = Modifier.padding(10.dp),
+                                )
+                            }
+                        }
+
                         OutlinedTextField(
                             value = formState.quantity,
                             onValueChange = onQuantityChanged,
@@ -379,7 +432,13 @@ fun BatchFormScreen(
                 }
 
                 Button(
-                    onClick = onSave,
+                    onClick = {
+                        if (formState.pastExpiryWarning || formState.duplicateBatchWarning != null) {
+                            showWarningsConfirm = true
+                        } else {
+                            onSave()
+                        }
+                    },
                     enabled = !formState.isSaving,
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier
@@ -497,6 +556,39 @@ fun BatchFormScreen(
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
                     Text(stringResource(R.string.cancel_button))
+                }
+            },
+        )
+    }
+
+    if (showWarningsConfirm) {
+        AlertDialog(
+            onDismissRequest = { showWarningsConfirm = false },
+            title = { Text(stringResource(R.string.warning_save_anyway_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (formState.pastExpiryWarning) {
+                        Text(stringResource(R.string.warning_past_expiry))
+                    }
+                    formState.duplicateBatchWarning?.let { dup ->
+                        Text(dup)
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showWarningsConfirm = false
+                        onSave()
+                    },
+                    modifier = Modifier.testTag("confirm_save_with_warning_button"),
+                ) {
+                    Text(stringResource(R.string.warning_save_anyway_button))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showWarningsConfirm = false }) {
+                    Text(stringResource(R.string.warning_go_back_button))
                 }
             },
         )

@@ -1,0 +1,533 @@
+<resources>
+    <string name="app_name">ShelfKeep</string>
+    <string name="tagline">காலாவதி உதவியாளர்</string>
+
+    <!-- Demo Mode -->
+    <string name="demo_mode_label">டெமோ முறை</string>
+    <string name="demo_mode_login_note">இணையம் இன்றி இயங்கும் · SMS அனுப்பப்படாது · தரவு உங்கள் போனிலேயே இருக்கும்.</string>
+    <string name="demo_otp_hint">சோதனை குறியீடு: 123456 (டெமோ முறையில் SMS அனுப்பப்படாது)</string>
+    <string name="cd_demo_badge">டெமோ முறை</string>
+
+    <!-- First-Launch Onboarding -->
+    <string name="onboarding_step_language">படி 1 / 2</string>
+    <string name="onboarding_step_use_type">படி 2 / 2</string>
+    <string name="language_select_title">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="language_select_subtitle">படிக்க எளிதான மொழியைத் தேர்ந்தெடுக்கவும். பின்னர் அமைப்புகளில் மாற்றலாம்.</string>
+    <string name="language_english_label">English</string>
+    <string name="language_english_desc">Read the app in English</string>
+    <string name="language_tamil_label">தமிழ் (Tamil)</string>
+    <string name="language_tamil_desc">செயலியைத் தமிழில் பயன்படுத்தவும்</string>
+    <string name="continue_button">தொடரவும்</string>
+
+    <string name="use_type_select_title">இதை எங்கே பயன்படுத்துவீர்கள்?</string>
+    <string name="use_type_select_subtitle">அதற்கேற்ப சொற்களையும் வகைகளையும் மாற்றுவோம். எப்போது வேண்டுமானாலும் மாற்றலாம்.</string>
+    <string name="use_type_shop_title">கடை</string>
+    <string name="use_type_shop_desc">மளிகை, சிறு கடை அல்லது சில்லறை விற்பனை</string>
+    <string name="use_type_pharmacy_title">மருந்தகம்</string>
+    <string name="use_type_pharmacy_desc">மருந்துகள், சிரப் மற்றும் மருத்துவப் பொருட்கள்</string>
+    <string name="use_type_restaurant_title">உணவகம்</string>
+    <string name="use_type_restaurant_desc">சமையலறைப் பொருட்கள், சாஸ் மற்றும் மசாலா</string>
+    <string name="use_type_home_title">வீடு</string>
+    <string name="use_type_home_desc">குளிர்சாதனப் பெட்டி, சமையலறை மற்றும் மருந்துகள்</string>
+
+    <!-- Use-Type Vocabulary -->
+    <string name="vocab_shop_item">பொருள்</string>
+    <string name="vocab_shop_items">பொருட்கள்</string>
+    <string name="vocab_shop_add_item">பொருள் சேர்</string>
+    <string name="vocab_shop_workspace">கடையின் பெயர் (விருப்பம்)</string>
+    <string name="vocab_shop_default_name">என் கடை</string>
+    <string name="vocab_shop_supplier">விநியோகஸ்தர் (விருப்பம்)</string>
+    <string name="vocab_shop_location">அலமாரி / இடம் (விருப்பம்)</string>
+    <string name="vocab_shop_manager">மேலாளர்</string>
+    <string name="vocab_shop_staff">ஊழியர்</string>
+
+    <string name="vocab_pharmacy_item">மருந்து</string>
+    <string name="vocab_pharmacy_items">மருந்துகள்</string>
+    <string name="vocab_pharmacy_add_item">மருந்து சேர்</string>
+    <string name="vocab_pharmacy_workspace">மருந்தகப் பெயர் (விருப்பம்)</string>
+    <string name="vocab_pharmacy_default_name">நல மருந்தகம்</string>
+    <string name="vocab_pharmacy_supplier">வழங்குநர் (விருப்பம்)</string>
+    <string name="vocab_pharmacy_location">அலமாரி / குளிர்சாதனம்</string>
+    <string name="vocab_pharmacy_manager">மருந்தாளுநர்</string>
+    <string name="vocab_pharmacy_staff">உதவியாளர்</string>
+
+    <string name="vocab_restaurant_item">மூலப்பொருள்</string>
+    <string name="vocab_restaurant_items">சமையல் பொருட்கள்</string>
+    <string name="vocab_restaurant_add_item">பொருள் சேர்</string>
+    <string name="vocab_restaurant_workspace">சமையலறைப் பெயர் (விருப்பம்)</string>
+    <string name="vocab_restaurant_default_name">முதன்மை சமையலறை</string>
+    <string name="vocab_restaurant_supplier">விற்பனையாளர் (விருப்பம்)</string>
+    <string name="vocab_restaurant_location">சேமிப்பு இடம் (விருப்பம்)</string>
+    <string name="vocab_restaurant_manager">தலைமை சமையல்காரர்</string>
+    <string name="vocab_restaurant_staff">சமையலறை உதவியாளர்</string>
+
+    <string name="vocab_home_item">பொருள்</string>
+    <string name="vocab_home_items">வீட்டுப் பொருட்கள்</string>
+    <string name="vocab_home_add_item">பொருள் சேர்</string>
+    <string name="vocab_home_workspace">வீட்டின் பெயர்</string>
+    <string name="vocab_home_default_name">என் வீடு</string>
+    <string name="vocab_home_supplier">பிராண்ட் / கடை (விருப்பம்)</string>
+    <string name="vocab_home_location">வைத்துள்ள இடம் (விருப்பம்)</string>
+    <string name="vocab_home_member">வீடு</string>
+
+    <!-- Category & Location Suggestion Chips -->
+    <string name="cat_shop_dairy">பால் பொருட்கள்</string>
+    <string name="cat_shop_snacks">சிற்றுண்டி</string>
+    <string name="cat_shop_drinks">பானங்கள்</string>
+    <string name="cat_shop_groceries">மளிகை</string>
+    <string name="cat_shop_personal">தனிப்பட்ட பராமரிப்பு</string>
+    <string name="loc_shop_shelf">முன் அலமாரி</string>
+    <string name="loc_shop_chiller">குளிரூட்டி</string>
+    <string name="loc_shop_backroom">பின் அறை</string>
+
+    <string name="cat_pharm_tablets">மாத்திரைகள்</string>
+    <string name="cat_pharm_syrups">சிரப்</string>
+    <string name="cat_pharm_first_aid">முதலுதவி</string>
+    <string name="cat_pharm_baby">குழந்தை பராமரிப்பு</string>
+    <string name="cat_pharm_vitamins">வைட்டமின்கள்</string>
+    <string name="loc_pharm_rack">மருந்து அலமாரி</string>
+    <string name="loc_pharm_fridge">குளிர்சாதனம்</string>
+    <string name="loc_pharm_counter">கவுண்டர்</string>
+
+    <string name="cat_rest_produce">காய்கறி</string>
+    <string name="cat_rest_dairy">பால் பொருட்கள்</string>
+    <string name="cat_rest_sauces">சாஸ்</string>
+    <string name="cat_rest_spices">மசாலா</string>
+    <string name="cat_rest_frozen">உறைந்தவை</string>
+    <string name="loc_rest_fridge">ஃபிரிட்ஜ்</string>
+    <string name="loc_rest_freezer">ஃப்ரீசர்</string>
+    <string name="loc_rest_dry_store">உலர் சேமிப்பு</string>
+
+    <string name="cat_home_fridge">ஃபிரிட்ஜ்</string>
+    <string name="cat_home_pantry">சமையலறை</string>
+    <string name="cat_home_frozen">ஃப்ரீசர்</string>
+    <string name="cat_home_medicine">மருந்துகள்</string>
+    <string name="cat_home_snacks">தின்பண்டம்</string>
+    <string name="loc_home_fridge">ஃபிரிட்ஜ்</string>
+    <string name="loc_home_cupboard">அலமாரி</string>
+    <string name="loc_home_freezer">ஃப்ரீசர்</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_skip">தவிர்</string>
+    <string name="tutorial_next">அடுத்து</string>
+    <string name="tutorial_done">தொடங்கலாம்</string>
+    <string name="tutorial_step_format">%1$d / %2$d</string>
+    <string name="tutorial_1_title">நொடியில் ஸ்கேன் செய்யவும்</string>
+    <string name="tutorial_1_body">பார்கோடு அல்லது காலாவதி தேதியை கேமராவால் ஸ்கேன் செய்யவும். வேண்டுமெனில் தட்டச்சும் செய்யலாம்.</string>
+    <string name="tutorial_2_title">நிறம் + சின்னம் + சொல்</string>
+    <string name="tutorial_2_body">ஒவ்வொரு பொருளும் தெளிவாகக் காட்டும்: காலாவதியானது, விரைவில் காலாவதி (7 நாட்கள்), அல்லது பாதுகாப்பானது.</string>
+    <string name="tutorial_3_title">வேகமாக சேர் &amp; மீட்டெடு</string>
+    <string name="tutorial_3_body">பெயர், தேதி, எண்ணிக்கை மட்டும் போதும். தவறாக நீக்கினால் உடனே மீட்டெடு (Undo) அழுத்தவும்.</string>
+
+    <!-- Phone Login -->
+    <string name="login_title">தொலைபேசி மூலம் உள்நுழை</string>
+    <string name="login_subtitle">10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.</string>
+    <string name="phone_number_label">10 இலக்க மொபைல் எண்</string>
+    <string name="phone_number_placeholder">9876543210</string>
+    <string name="phone_digit_counter_format">%1$d / 10 இலக்கங்கள்</string>
+    <string name="continue_to_otp_button">குறியீட்டிற்குச் செல்லவும்</string>
+    <string name="error_invalid_phone">தயவுசெய்து 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.</string>
+    <string name="change_language_link">Language / மொழி</string>
+
+    <!-- OTP Verification -->
+    <string name="otp_title">6 இலக்க குறியீட்டை உள்ளிடவும்</string>
+    <string name="otp_subtitle_format">%1$s எண்ணுக்கான சோதனை குறியீடு</string>
+    <string name="otp_label">6 இலக்க குறியீடு</string>
+    <string name="verify_otp_button">சரிபார்த்து தொடரவும்</string>
+    <string name="verifying_otp_button">சரிபார்க்கிறது…</string>
+    <string name="change_number_button">எண்ணை மாற்று</string>
+    <string name="error_invalid_otp">குறியீடு தவறு. டெமோ முறையில் 123456 என உள்ளிடவும்.</string>
+
+    <!-- Role Selection -->
+    <string name="role_select_title">உங்கள் பொறுப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="role_select_subtitle">இன்று இந்த போனைப் பயன்படுத்துபவரைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="role_manager_title">மேலாளர்</string>
+    <string name="role_manager_desc">இந்த போனில் முழு நிர்வாகம்.</string>
+    <string name="role_staff_title">ஊழியர்</string>
+    <string name="role_staff_desc">தினசரி இருப்பு சரிபார்ப்பு.</string>
+    <string name="profile_name_label">உங்கள் பெயர் (விருப்பம்)</string>
+    <string name="profile_name_placeholder_manager">டெமோ மேலாளர்</string>
+    <string name="profile_name_placeholder_staff">டெமோ ஊழியர்</string>
+    <string name="profile_shop_label">கடையின் பெயர் (விருப்பம்)</string>
+    <string name="profile_shop_placeholder">என் கடை</string>
+    <string name="enter_workspace_button">முகப்புக்குச் செல்லவும்</string>
+    <string name="saving_profile_button">உள்நுழைகிறது…</string>
+
+    <!-- Session Checking -->
+    <string name="checking_session">சேமித்த பொருட்களைத் திறக்கிறது…</string>
+
+    <!-- Home Screen -->
+    <string name="home_action_scan">ஸ்கேன்</string>
+    <string name="home_action_scan_desc">பார்கோடு கேமரா</string>
+    <string name="home_action_add">பொருள் சேர்</string>
+    <string name="home_action_add_desc">வேகமான படிவம்</string>
+    <string name="home_action_expiring">விரைவில் காலாவதி</string>
+    <string name="home_action_expiring_desc">7 நாட்களுக்குள்</string>
+    <string name="home_action_all_items">எல்லாப் பொருட்கள்</string>
+    <string name="home_action_waste">வீணானவை</string>
+    <string name="home_status_overview">நிலை சுருக்கம்</string>
+    <string name="home_recent_items_title">உங்கள் பொருட்கள்</string>
+    <string name="home_filter_all">எல்லாம்</string>
+    <string name="home_filter_attention">கவனிக்கவும்</string>
+    <string name="expiring_soon_screen_title">விரைவில் காலாவதி</string>
+    <string name="expiring_soon_screen_subtitle">காலாவதியான மற்றும் 7 நாட்களுக்குள் உள்ள பொருட்கள்</string>
+    <string name="expiring_soon_empty_title">எல்லாம் பாதுகாப்பாக உள்ளது!</string>
+    <string name="expiring_soon_empty_subtitle">உங்கள் பொருட்களுக்கு 7 நாட்களுக்கு மேல் அவகாசம் உள்ளது.</string>
+    <string name="filtered_empty_title">இந்த வகையில் பொருட்கள் இல்லை</string>
+    <string name="filtered_empty_subtitle">எல்லாவற்றையும் பார்க்க அழுத்தவும் அல்லது புதிய பொருள் சேர்க்கவும்.</string>
+    <string name="show_all_button">எல்லாம் காட்டு</string>
+
+    <!-- Expiry Status Badges (Colour + Icon + Text) -->
+    <string name="status_expired">காலாவதியானது</string>
+    <string name="status_expiring_soon">விரைவில் காலாவதி</string>
+    <string name="status_safe">பாதுகாப்பானது</string>
+    <string name="status_no_batches">தேதி இல்லை</string>
+    <string name="status_days_ago_format">%1$d நாள் முன்</string>
+    <string name="status_today">இன்று</string>
+    <string name="status_tomorrow">நாளை</string>
+    <string name="status_in_days_format">%1$d நாட்களில்</string>
+
+    <!-- Quick Add Item Screen -->
+    <string name="quick_add_title">விரைவாக சேர்</string>
+    <string name="quick_add_subtitle">பெயர், காலாவதி தேதி, எண்ணிக்கை மட்டும் போதும்.</string>
+    <string name="quick_add_category_hint">வகை (விருப்பம்)</string>
+    <string name="quick_add_more_details">மேலும் விவரங்கள் (விருப்பம்)</string>
+    <string name="quick_add_hide_details">கூடுதல் விவரங்களை மறை</string>
+    <string name="quick_add_expiry_default_hint">இயல்பு: இன்றிலிருந்து 7 நாட்கள். மாற்ற அல்லது ஸ்கேன் செய்ய அழுத்தவும்.</string>
+    <string name="quick_add_save_button">சேமி</string>
+    <string name="cd_decrease_qty">எண்ணிக்கை குறை</string>
+    <string name="cd_increase_qty">எண்ணிக்கை கூட்டு</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_section_language">மொழி</string>
+    <string name="settings_section_use_type">பயன்பாட்டு வகை</string>
+    <string name="settings_section_display">தோற்றம் &amp; எழுத்து அளவு</string>
+    <string name="settings_theme_label">வண்ணப் பயன்முறை</string>
+    <string name="settings_theme_system">போன் படி</string>
+    <string name="settings_theme_light">ஒளி</string>
+    <string name="settings_theme_dark">இருள்</string>
+    <string name="settings_text_size_label">எழுத்து அளவு</string>
+    <string name="settings_text_normal">இயல்பு</string>
+    <string name="settings_text_large">பெரியது</string>
+    <string name="settings_text_extra_large">மிகப் பெரியது</string>
+    <string name="settings_section_help">உதவி</string>
+    <string name="settings_replay_tutorial">வழிகாட்டியைக் காண்க</string>
+    <string name="settings_replay_tutorial_desc">3-படி வழிகாட்டியை மீண்டும் பார்க்கவும்</string>
+    <string name="settings_logout_desc">இந்த போனில் வெளியேறு (சேமித்தவை அழியாது)</string>
+    <string name="cd_settings">அமைப்புகள்</string>
+
+    <!-- Undo Snackbar -->
+    <string name="undo_action">மீட்டெடு</string>
+    <string name="deleted_item_format">%1$s நீக்கப்பட்டது</string>
+    <string name="deleted_batch_message">தொகுப்பு நீக்கப்பட்டது</string>
+    <string name="restored_message">பொருள் மீட்டெடுக்கப்பட்டது</string>
+
+    <!-- Common -->
+    <string name="logout_button">வெளியேறு</string>
+    <string name="save_button">சேமி</string>
+    <string name="cancel_button">ரத்து</string>
+    <string name="edit_button">திருத்து</string>
+    <string name="delete_button">நீக்கு</string>
+    <string name="confirm_button">உறுதி செய்</string>
+    <string name="ok_button">சரி</string>
+    <string name="role_manager">மேலாளர்</string>
+    <string name="role_staff">ஊழியர்</string>
+    <string name="cd_back">பின்செல்</string>
+    <string name="cd_app_logo">ShelfKeep சின்னம்</string>
+    <string name="cd_role_badge">பொறுப்பு</string>
+    <string name="cd_phone_icon">தொலைபேசி</string>
+    <string name="cd_shop_icon">இடம்</string>
+    <string name="cd_person_icon">பெயர்</string>
+    <string name="cd_sign_out">வெளியேறு</string>
+    <string name="cd_selected_role">தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="cd_add_product">பொருள் சேர்</string>
+    <string name="cd_add_batch">தொகுப்பு சேர்</string>
+    <string name="cd_edit_product">பொருளைத் திருத்து</string>
+    <string name="cd_delete_product">பொருளை நீக்கு</string>
+    <string name="cd_edit_batch">தொகுப்பைத் திருத்து</string>
+    <string name="cd_delete_batch">தொகுப்பை நீக்கு</string>
+    <string name="cd_calendar">காலாவதி தேதியைத் தேர்ந்தெடு</string>
+    <string name="cd_empty_products">பொருட்கள் இல்லை</string>
+    <string name="cd_empty_batches">தொகுப்புகள் இல்லை</string>
+
+    <!-- Clear Plain-Language Errors -->
+    <string name="error_name_required">பொருளின் பெயரை உள்ளிடவும்.</string>
+    <string name="error_expiry_required">காலாவதி தேதியைத் தேர்ந்தெடுக்கவும் அல்லது ஸ்கேன் செய்யவும்.</string>
+    <string name="error_qty_required">எண்ணிக்கையை உள்ளிடவும் (1 அல்லது மேல்).</string>
+    <string name="error_qty_negative">எண்ணிக்கை 0-க்கு குறைவாக இருக்க முடியாது.</string>
+    <string name="error_qty_invalid">சரியான எண்ணை உள்ளிடவும் (எ.கா. 1, 2, 5).</string>
+    <string name="error_cost_negative">விலை 0-க்கு குறைவாக இருக்க முடியாது.</string>
+    <string name="error_cost_invalid">சரியான தொகையை உள்ளிடவும் (எ.கா. 50).</string>
+    <string name="error_save_failed">சேமிக்க முடியவில்லை. விவரங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+
+    <!-- Phase 1: Stock Entry (Products) -->
+    <string name="products_title">பொருட்கள்</string>
+    <string name="products_summary_format">%1$d பொருட்கள் · %2$d தொகுப்புகள்</string>
+    <string name="products_empty_title">இன்னும் பொருட்கள் இல்லை</string>
+    <string name="products_empty_subtitle">உங்கள் முதல் பொருளைச் சேர்க்க ஸ்கேன் அல்லது பொருள் சேர் அழுத்தவும்.</string>
+    <string name="add_product_button">பொருள் சேர்</string>
+    <string name="edit_product_title">பொருளைத் திருத்து</string>
+    <string name="new_product_title">புதிய பொருள்</string>
+    <string name="product_name_label">பொருளின் பெயர் *</string>
+    <string name="product_name_placeholder">எ.கா. பால் 1L</string>
+    <string name="product_barcode_label">பார்கோடு (விருப்பம்)</string>
+    <string name="product_barcode_placeholder">தட்டச்சு அல்லது ஸ்கேன் செய்யவும்</string>
+    <string name="product_barcode_helper">பார்கோடு இல்லையெனில் காலியாக விடவும்.</string>
+    <string name="product_category_label">வகை (விருப்பம்)</string>
+    <string name="product_category_placeholder">எ.கா. பால் பொருட்கள்</string>
+    <string name="product_supplier_label">வழங்குநர் (விருப்பம்)</string>
+    <string name="product_supplier_placeholder">எ.கா. ஆவின்</string>
+    <string name="save_product_button">சேமி</string>
+    <string name="delete_product_button">பொருளை நீக்கு</string>
+    <string name="delete_product_dialog_title">இந்தப் பொருளை நீக்கவா?</string>
+    <string name="delete_product_dialog_message_format">\"%1$s\" மற்றும் அதன் %2$d தொகுப்பு(கள்) நீக்கப்படும். உடனே மீட்டெடு (Undo) அழுத்தலாம்.</string>
+    <string name="product_no_barcode">பார்கோடு இல்லை</string>
+    <string name="product_batch_count_format">%1$d தொகுப்பு(கள்)</string>
+    <string name="product_total_qty_format">எண்ணிக்கை %1$s</string>
+    <string name="product_not_found">பொருள் கிடைக்கவில்லை.</string>
+
+    <!-- Phase 1: Stock Entry (Batches) -->
+    <string name="batches_section_title">தொகுப்புகள்</string>
+    <string name="batches_empty_title">தொகுப்புகள் இல்லை</string>
+    <string name="batches_empty_subtitle">காலாவதி தேதியும் எண்ணிக்கையும் சேர்க்கவும்.</string>
+    <string name="add_batch_button">தொகுப்பு சேர்</string>
+    <string name="new_batch_title">புதிய தொகுப்பு</string>
+    <string name="edit_batch_title">தொகுப்பைத் திருத்து</string>
+    <string name="batch_number_label">தொகுப்பு எண் (விருப்பம்)</string>
+    <string name="batch_number_placeholder">எ.கா. B-2026-01</string>
+    <string name="batch_no_number">எண் இல்லை</string>
+    <string name="batch_expiry_label">காலாவதி தேதி *</string>
+    <string name="batch_expiry_placeholder">தேதியைத் தேர்ந்தெடு</string>
+    <string name="batch_quantity_label">எண்ணிக்கை *</string>
+    <string name="batch_quantity_placeholder">1</string>
+    <string name="batch_quantity_helper">0 அல்லது அதற்கு மேல் இருக்க வேண்டும்.</string>
+    <string name="batch_location_label">இடம் (விருப்பம்)</string>
+    <string name="batch_location_placeholder">எ.கா. ஃபிரிட்ஜ், அலமாரி 2</string>
+    <string name="batch_cost_label">ஒரு பொருளின் விலை (விருப்பம்)</string>
+    <string name="batch_cost_placeholder">0.00</string>
+    <string name="save_batch_button">தொகுப்பைச் சேமி</string>
+    <string name="delete_batch_button">தொகுப்பை நீக்கு</string>
+    <string name="delete_batch_dialog_title">இந்தத் தொகுப்பை நீக்கவா?</string>
+    <string name="delete_batch_dialog_message_format">தொகுப்பு \"%1$s\" (காலாவதி %2$s) நீக்கப்படும். உடனே மீட்டெடு (Undo) அழுத்தலாம்.</string>
+    <string name="batch_expiry_prefix_format">காலாவதி %1$s</string>
+    <string name="batch_location_prefix_format">இடம்: %1$s</string>
+    <string name="batch_cost_prefix_format">விலை: %1$s</string>
+    <string name="saving_label">சேமிக்கிறது…</string>
+
+    <!-- Barcode Scanner -->
+    <string name="scan_button">ஸ்கேன்</string>
+    <string name="scanner_title">பார்கோடு ஸ்கேன்</string>
+    <string name="scanner_instruction">பெட்டிக்குள் பார்கோடை நேராக வைக்கவும்</string>
+    <string name="scanner_supported_formats">EAN-13 · EAN-8 · UPC-A · UPC-E · Code 128 · QR · GS1 DataMatrix</string>
+    <string name="scanner_manual_entry_button">தட்டச்சு செய்</string>
+    <string name="scanner_permission_title">கேமரா அனுமதி தேவை</string>
+    <string name="scanner_permission_body">பார்கோடு படிக்க மட்டுமே கேமரா தேவை. கேமரா இல்லாமலும் தட்டச்சு செய்து சேர்க்கலாம்.</string>
+    <string name="scanner_permission_grant_button">அனுமதி வழங்கு</string>
+    <string name="scanner_open_settings_button">அமைப்புகளைத் திற</string>
+    <string name="scanner_camera_error">கேமராவைத் திறக்க முடியவில்லை. தட்டச்சு செய்து சேர்க்கலாம்.</string>
+    <string name="cd_scan_barcode">பார்கோடு ஸ்கேன்</string>
+    <string name="cd_close_scanner">கேமராவை மூடு</string>
+    <string name="cd_torch_on">விளக்கு ஆன்</string>
+    <string name="cd_torch_off">விளக்கு ஆஃப்</string>
+    <string name="cd_camera_permission">கேமரா அனுமதி</string>
+    <string name="scanner_autofocus_hint">தானாகப் படிக்கும் · ஃபோகஸ் செய்யத் தொடவும்</string>
+    <string name="scanner_timeout_title">பார்கோடு தேடுகிறது…</string>
+    <string name="scanner_timeout_tip_distance">• 10–20 செ.மீ தூரத்தில் பிடிக்கவும்</string>
+    <string name="scanner_timeout_tip_steady">• போனை அசைக்காமல் பிடிக்கவும்</string>
+    <string name="scanner_timeout_tip_torch">• வெளிச்சம் குறைவாக இருந்தால் விளக்கை ஆன் செய்யவும்</string>
+    <string name="scanner_turn_on_torch_button">விளக்கு ஆன்</string>
+    <string name="scanner_take_photo_button">கேமரா புகைப்படம்</string>
+    <string name="scanner_pick_photo_button">கேலரியிலிருந்து</string>
+    <string name="scanner_photo_processing">புகைப்படத்தில் பார்கோடு படிக்கிறது…</string>
+    <string name="scanner_photo_not_found">பார்கோடு காணவில்லை. தெளிவான படம் எடுக்கவும் அல்லது தட்டச்சு செய்யவும்.</string>
+    <string name="scanner_photo_error">புகைப்படத்தைத் திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="scanner_dismiss_button">தொடர்ந்து ஸ்கேன் செய்</string>
+
+    <!-- Expiry Date Scanner -->
+    <string name="scan_expiry_date_button">தேதி ஸ்கேன்</string>
+    <string name="expiry_scanner_title">காலாவதி தேதி ஸ்கேன்</string>
+    <string name="expiry_scanner_instruction">பெட்டிக்குள் தேதியை நேராக வைத்து தேதி படி அழுத்தவும்</string>
+    <string name="expiry_scanner_formats_hint">DD/MM/YYYY · MM/YYYY · Best before N months from manufacture</string>
+    <string name="expiry_read_date_button">தேதி படி</string>
+    <string name="expiry_reading_label">படிக்கிறது…</string>
+    <string name="expiry_type_manually_button">தட்டச்சு செய்</string>
+    <string name="expiry_confirm_title">தேதியைச் சரிபார்க்கவும்</string>
+    <string name="expiry_confirm_use_button">இந்தத் தேதியைப் பயன்படுத்து</string>
+    <string name="expiry_rescan_button">மீண்டும் ஸ்கேன்</string>
+    <string name="expiry_detected_text_label">படித்த எழுத்து</string>
+    <string name="expiry_rule_label">எப்படிப் படித்தது</string>
+    <string name="expiry_unclear_title">தேதி தெளிவில்லை</string>
+    <string name="expiry_unclear_default">தெளிவான தேதி கிடைக்கவில்லை. தவறாக ஊகிக்காமல் இருக்க தயவுசெய்து தட்டச்சு செய்யவும்.</string>
+    <string name="expiry_permission_body">அச்சிட்ட காலாவதி தேதியைப் படிக்க மட்டுமே கேமரா தேவை. தேதியைத் தட்டச்சும் செய்யலாம்.</string>
+    <string name="cd_scan_expiry_date">காலாவதி தேதி ஸ்கேன்</string>
+
+    <!-- Waste Report -->
+    <string name="waste_report_title">வீணான பொருள் அறிக்கை</string>
+    <string name="waste_total_qty_label">வீணான எண்ணிக்கை</string>
+    <string name="waste_total_cost_label">வீணான மதிப்பு</string>
+    <string name="waste_top_products_title">அதிகம் வீணான 5 பொருட்கள்</string>
+    <string name="waste_entries_title">பதிவான வீண்</string>
+    <string name="waste_empty_title">இந்த மாதம் வீண் பதிவு இல்லை</string>
+    <string name="waste_empty_subtitle">காலாவதியான அல்லது கெட்டுப்போனதைப் பதிய வீண் பதிவு அழுத்தவும்.</string>
+    <string name="waste_missing_cost_note">விலை சேர்க்கப்படாத தொகுப்புகள் 0.00 எனக் கணக்கிடப்படும்.</string>
+    <string name="waste_log_button">வீண் பதிவு</string>
+    <string name="waste_dialog_title">வீணான பொருளைப் பதிவு செய்</string>
+    <string name="waste_select_batch_label">தொகுப்பைத் தேர்ந்தெடு</string>
+    <string name="waste_quantity_label">வீணான எண்ணிக்கை *</string>
+    <string name="waste_no_batches_available">வீண் பதியும் முன் 0-க்கு மேல் எண்ணிக்கை உள்ள பொருளைச் சேர்க்கவும்.</string>
+    <string name="waste_save_button">பதிவு செய்</string>
+    <string name="waste_entry_qty_cost_format">எண்ணிக்கை %1$s · விலை %2$s</string>
+    <string name="waste_product_entries_format">%1$d பதிவு(கள்)</string>
+    <string name="cd_waste_report">வீணான பொருள் அறிக்கை</string>
+    <string name="cd_previous_month">முந்தைய மாதம்</string>
+    <string name="cd_next_month">அடுத்த மாதம்</string>
+
+    <!-- Shopping & Reorder List -->
+    <string name="shopping_list_title">வாங்கும் பட்டியல்</string>
+    <string name="shopping_list_button">வாங்கும் பட்டியல்</string>
+    <string name="shopping_list_summary_format">%1$d வாங்க · %2$d முடிந்தது</string>
+    <string name="shopping_list_to_buy">வாங்க வேண்டியவை</string>
+    <string name="shopping_list_done">முடிந்தது</string>
+    <string name="shopping_list_clear_done">முடிந்ததை நீக்கு</string>
+    <string name="shopping_list_add_button">பொருள் சேர்</string>
+    <string name="shopping_list_add_title">வாங்கும் பட்டியலில் சேர்</string>
+    <string name="shopping_list_edit_title">வாங்கும் பொருளைத் திருத்து</string>
+    <string name="shopping_list_item_name_label">பொருள் பெயர் *</string>
+    <string name="shopping_list_item_name_placeholder">எ.கா. சர்க்கரை 1கி</string>
+    <string name="shopping_list_qty_label">வாங்க வேண்டிய எண்ணிக்கை *</string>
+    <string name="shopping_list_note_label">குறிப்பு அல்லது சப்ளையர் (விருப்பம்)</string>
+    <string name="shopping_list_note_placeholder">எ.கா. மெட்ரோ சப்ளையர்</string>
+    <string name="shopping_list_auto_low">தானாக · இருப்பு குறைவு</string>
+    <string name="shopping_list_auto_out">தானாக · இருப்பு தீர்ந்தது</string>
+    <string name="shopping_list_empty_title">வாங்க வேண்டியவை இல்லை</string>
+    <string name="shopping_list_empty_subtitle">குறைந்த அல்லது தீர்ந்த பொருட்கள் இங்கே தானாகச் சேரும். பொருள் சேர் அழுத்தியும் சேர்க்கலாம்.</string>
+    <string name="shopping_list_share_empty">பட்டியலில் நிலுவை இல்லை.</string>
+    <string name="shopping_list_share_chooser">வாங்கும் பட்டியலைப் பகிர்</string>
+    <string name="cd_share_shopping_list">வாங்கும் பட்டியலைப் பகிர்</string>
+    <string name="cd_edit_shopping_item">பொருளைத் திருத்து</string>
+    <string name="cd_delete_shopping_item">பொருளை நீக்கு</string>
+    <string name="product_min_qty_label">குறைந்தபட்ச இருப்பு எச்சரிக்கை (விருப்பம்)</string>
+    <string name="product_min_qty_placeholder">எ.கா. 5</string>
+    <string name="product_min_qty_helper">இருப்பு இந்த எண்ணுக்குக் கீழே சென்றால் வாங்கும் பட்டியலில் தானாகச் சேர்க்கும்.</string>
+    <string name="error_min_qty_negative">குறைந்தபட்ச இருப்பு 0-ஐ விட குறைவாக இருக்க முடியாது.</string>
+    <string name="error_min_qty_invalid">2, 5, அல்லது 10 போன்ற எண்ணை உள்ளிடவும்.</string>
+
+    <!-- Accuracy & Validation -->
+    <string name="scanner_invalid_check_digit_title">தவறான பார்கோடு</string>
+    <string name="scanner_invalid_check_digit_body_format">%1$s (%2$s) சரிபார்ப்பு இலக்கம் பொருந்தவில்லை. அசைக்காமல் மீண்டும் ஸ்கேன் செய்யவும்.</string>
+    <string name="scanner_rescan_button">மீண்டும் ஸ்கேன்</string>
+    <string name="product_barcode_check_digit_warning">EAN/UPC சரிபார்ப்பு இலக்கம் தவறாக உள்ளது. எண்களைச் சரிபார்க்கவும்.</string>
+    <string name="expiry_assumed_month_end_badge">மாத இறுதியாகக் கணிக்கப்பட்டது</string>
+    <string name="expiry_assumed_month_end_note">மாதம் மற்றும் ஆண்டு மட்டுமே அச்சிடப்பட்டுள்ளதால், அந்த மாதத்தின் கடைசி நாள் பயன்படுத்தப்படுகிறது.</string>
+    <string name="cd_expiry_scan_preview">ஸ்கேன் செய்த காலாவதி புகைப்படம்</string>
+    <string name="error_invalid_calendar_date">இந்தத் தேதி காலண்டரில் இல்லை. சரியான தேதியைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="warning_past_expiry">இந்தக் காலாவதி தேதி கடந்தது. இது காலாவதியானது எனக் குறிக்கப்படும்.</string>
+    <string name="warning_duplicate_batch_format">இதே போன்ற தொகுப்பு ஏற்கனவே உள்ளது (காலாவதி %1$s · எண்ணிக்கை %2$s).</string>
+    <string name="warning_save_anyway_title">சேமிப்பதற்கு முன் சரிபார்க்கவும்</string>
+    <string name="warning_save_anyway_button">எனினும் சேமி</string>
+    <string name="warning_go_back_button">பின் செல்</string>
+    <string name="status_within_30_days">8–30 நாட்கள்</string>
+    <string name="status_safe_over_30">பாதுகாப்பு (31+)</string>
+    <string name="expiring_section_expired">காலாவதியானது</string>
+    <string name="expiring_section_7_days">7 நாட்களுக்குள்</string>
+    <string name="expiring_section_30_days">8 முதல் 30 நாட்கள்</string>
+    <string name="movement_record_button">இயக்கம் பதிவு</string>
+    <string name="movement_dialog_title">இருப்பு இயக்கத்தை புதுப்பி</string>
+    <string name="movement_type_sold">விற்பனை</string>
+    <string name="movement_type_used">பயன்பாடு</string>
+    <string name="movement_type_returned">திரும்பியது</string>
+    <string name="movement_type_wasted">வீண்</string>
+    <string name="movement_type_stock_in">வரவு</string>
+    <string name="movement_quantity_label">எண்ணிக்கை *</string>
+    <string name="prediction_title">வீண் அபாயம்</string>
+    <string name="prediction_estimate_badge">மதிப்பீடு</string>
+    <string name="prediction_not_enough_data">போதுமான தரவு இல்லை</string>
+    <string name="prediction_not_enough_data_detail_format">குறைந்தது 14 நாட்கள் விற்பனைப் பதிவு தேவை (%1$d/%2$d நாட்கள் பதிவு).</string>
+    <string name="prediction_estimate_detail_format">மதிப்பீடு: %1$s மீதமாகலாம் · சராசரி %2$s/நாள் (%3$d நாட்கள்)</string>
+    <string name="prediction_risk_high">அதிக அபாயம்</string>
+    <string name="prediction_risk_medium">நடுத்தர அபாயம்</string>
+    <string name="prediction_risk_low">குறைந்த அபாயம்</string>
+
+    <!-- Redesign: Bottom Navigation & Tabs -->
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_stock">இருப்பு</string>
+    <string name="nav_scan">ஸ்கேன்</string>
+    <string name="nav_alerts">எச்சரிக்கை</string>
+    <string name="nav_profile">சுயவிவரம்</string>
+    <string name="cd_nav_scan">பார்கோடு ஸ்கேன் செய்</string>
+
+    <!-- Redesign: Home Dashboard -->
+    <string name="home_greeting_format">வணக்கம், %1$s</string>
+    <string name="home_money_at_risk">ஆபத்தில் உள்ள மதிப்பு</string>
+    <string name="home_money_at_risk_hint">காலாவதி மற்றும் 7-நாள் இருப்பு மதிப்பு</string>
+    <string name="home_urgent_title">அவசரப் பொருட்கள்</string>
+    <string name="home_see_all_alerts">அனைத்தும்</string>
+    <string name="home_quick_tools">விரைவு கருவிகள்</string>
+    <string name="home_all_safe_title">அனைத்தும் புத்துணர்ச்சியாக உள்ளன</string>
+    <string name="home_all_safe_subtitle">காலாவதியான அல்லது விரைவில் காலாவதியாகும் பொருட்கள் இல்லை. எப்போது வேண்டுமானாலும் சேர்க்கலாம்.</string>
+    <string name="home_items_count_format">%1$d பொருட்கள்</string>
+    <string name="home_summary_expired_sub">தேதி கடந்தது</string>
+    <string name="home_summary_soon_sub">7 நாட்களுக்குள்</string>
+    <string name="home_add_item_short">பொருள் சேர்</string>
+    <string name="home_cost_missing_short">மதிப்பைக் கணக்கிட விலை சேர்க்கவும்</string>
+    <string name="cd_home_hero">ShelfKeep அலமாரி படம்</string>
+
+    <!-- Redesign: Stock Screen (Search, Filters, Sort, Photo) -->
+    <string name="stock_screen_title">இருப்பு</string>
+    <string name="stock_search_placeholder">பெயர், பார்கோடு, வகை தேடு…</string>
+    <string name="cd_clear_search">தேடலை அழி</string>
+    <string name="stock_filter_all">அனைத்தும்</string>
+    <string name="stock_filter_expired">காலாவதி</string>
+    <string name="stock_filter_soon">7 நாட்கள்</string>
+    <string name="stock_filter_30_days">8–30 நாட்கள்</string>
+    <string name="stock_filter_safe">பாதுகாப்பு</string>
+    <string name="stock_sort_label">வரிசை</string>
+    <string name="stock_sort_title">வரிசைப்படுத்து</string>
+    <string name="stock_sort_urgency">காலாவதி தேதி (விரைவானது முதலில்)</string>
+    <string name="stock_sort_name">பெயர் (அ–ஃ / A–Z)</string>
+    <string name="stock_sort_qty_low">எண்ணிக்கை (குறைந்தது முதலில்)</string>
+    <string name="stock_sort_qty_high">எண்ணிக்கை (அதிகம் முதலில்)</string>
+    <string name="stock_sort_updated">சமீபத்தில் மாற்றியவை</string>
+    <string name="stock_results_count_format">%1$d காட்டுகிறது</string>
+    <string name="stock_search_empty_title">பொருட்கள் எதுவும் இல்லை</string>
+    <string name="stock_search_empty_subtitle">வேறு தேடல் சொல்லை முயற்சிக்கவும் அல்லது வடிகட்டியை அழிக்கவும்.</string>
+    <string name="stock_clear_filters">வடிகட்டி அழி</string>
+    <string name="stock_item_exp_format">காலாவதி %1$s</string>
+    <string name="stock_item_qty_format">எண்ணிக்கை %1$s</string>
+    <string name="stock_item_no_batch">காலாவதி இல்லை</string>
+    <string name="cd_item_photo">%1$s புகைப்படம்</string>
+    <string name="cd_item_placeholder">பொருள் மாதிரி படம்</string>
+
+    <!-- Optional Item Photo Picker -->
+    <string name="item_photo_label">பொருள் புகைப்படம் (விருப்பம்)</string>
+    <string name="item_photo_add">படம் சேர்</string>
+    <string name="item_photo_change">மாற்று</string>
+    <string name="item_photo_remove">நீக்கு</string>
+    <string name="item_photo_hint">பொருளை எளிதில் அடையாளம் காண உதவும்.</string>
+
+    <!-- Redesign: Alerts Tab -->
+    <string name="alerts_screen_title">எச்சரிக்கை</string>
+    <string name="alerts_screen_subtitle">தனித்தனி காலண்டர் நாட்கள் பிரிவுகள்</string>
+    <string name="alerts_summary_format">%1$d காலாவதி · %2$d (7 நாட்கள்) · %3$d (8–30 நாட்கள்)</string>
+
+    <!-- Redesign: Profile Tab -->
+    <string name="profile_screen_title">சுயவிவரம்</string>
+    <string name="profile_tools_title">கருவிகள் மற்றும் அறிக்கைகள்</string>
+    <string name="profile_waste_report_desc">மாதாந்திர வீண் எண்ணிக்கை, மதிப்பு மற்றும் முதல் 5 பொருட்கள்</string>
+    <string name="profile_shopping_list_desc">குறைந்த இருப்பு தானியங்கி மற்றும் கைமுறை பட்டியல்</string>
+    <string name="profile_preferences_title">செயலி அமைப்புகள்</string>
+    <string name="profile_role_manager">மேலாளர்</string>
+    <string name="profile_role_staff">ஊழியர்</string>
+    <string name="profile_workspace_format">பணியிடம்: %1$s</string>
+
+    <!-- Redesign: Clear Loading, Success & Error States -->
+    <string name="state_loading_stock">இருப்பை ஏற்றுகிறது…</string>
+    <string name="state_error_title">தவறு ஏற்பட்டது</string>
+    <string name="state_retry_button">மீண்டும் முயற்சி</string>
+    <string name="state_saved_item_format">\"%1$s\" சேமிக்கப்பட்டது</string>
+    <string name="state_saved_batch">தொகுப்பு சேமிக்கப்பட்டது</string>
+    <string name="state_saved_movement">இருப்பு இயக்கம் பதிவானது</string>
+    <string name="state_dismiss">மூடு</string>
+    <string name="cd_empty_illustration">காலி அலமாரி படம்</string>
+</resources>

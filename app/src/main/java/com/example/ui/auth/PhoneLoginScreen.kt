@@ -7,6 +7,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -28,6 +30,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,11 +57,13 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.ui.theme.JetBrainsMono
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PhoneLoginScreen(
     uiState: AuthUiState,
     onPhoneNumberChanged: (String) -> Unit,
     onContinueToOtp: () -> Unit,
+    onOpenLanguageSelect: (() -> Unit)? = null,
 ) {
     val scrollState = rememberScrollState()
 
@@ -77,10 +83,10 @@ fun PhoneLoginScreen(
                 .padding(horizontal = 24.dp, vertical = 28.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 BrandHeader()
                 if (uiState.isDemoMode) {
@@ -88,7 +94,23 @@ fun PhoneLoginScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            if (onOpenLanguageSelect != null) {
+                TextButton(
+                    onClick = onOpenLanguageSelect,
+                    modifier = Modifier.testTag("login_language_button"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Translate,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.change_language_link),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
+            }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -233,7 +255,7 @@ internal fun BrandHeader() {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Image(
-            painter = painterResource(R.drawable.ic_freshshelf_fg_cropped),
+            painter = painterResource(R.drawable.ic_shelfkeep_fg),
             contentDescription = stringResource(R.string.cd_app_logo),
             contentScale = ContentScale.Crop,
             modifier = Modifier

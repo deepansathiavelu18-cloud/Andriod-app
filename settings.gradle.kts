@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "FreshShelf"
+rootProject.name = "ShelfKeep"
 
 include(":app")

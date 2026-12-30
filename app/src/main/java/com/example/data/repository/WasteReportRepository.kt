@@ -95,25 +95,44 @@ class WasteReportRepository(
                 if (batch.shop != shop) {
                     throw IllegalStateException("Batch does not belong to this shop.")
                 }
-                if (quantity > batch.quantity) {
-                    throw IllegalArgumentException("Only ${batch.quantity} available in this batch.")
-                }
 
-                movementDao.insert(
-                    MovementEntity(
+                val existingMovements = movementDao.getMovementsForBatch(batchId).toMutableList()
+                if (existingMovements.isEmpty() && batch.quantity > 0.0) {
+                    val opening = MovementEntity(
                         id = UUID.randomUUID().toString(),
                         batchId = batch.id,
-                        type = MovementType.WASTED.wireValue,
-                        quantity = quantity,
+                        type = MovementType.STOCK_IN.wireValue,
+                        quantity = batch.quantity,
                         recordedBy = recordedByUserId,
                         shop = shop,
-                        createdAt = timestampMillis,
+                        createdAt = batch.createdAt,
                     )
+                    movementDao.insert(opening)
+                    existingMovements.add(opening)
+                }
+
+                com.example.util.StockMovementEngine
+                    .validateMovementAddition(existingMovements, MovementType.WASTED, quantity)
+                    .getOrThrow()
+
+                val wasteMovement = MovementEntity(
+                    id = UUID.randomUUID().toString(),
+                    batchId = batch.id,
+                    type = MovementType.WASTED.wireValue,
+                    quantity = quantity,
+                    recordedBy = recordedByUserId,
+                    shop = shop,
+                    createdAt = timestampMillis,
                 )
+                movementDao.insert(wasteMovement)
+                existingMovements.add(wasteMovement)
+
+                val newBalance = com.example.util.StockMovementEngine
+                    .calculateQuantityFromMovements(existingMovements)
 
                 batchDao.update(
                     batch.copy(
-                        quantity = batch.quantity - quantity,
+                        quantity = newBalance,
                         updatedAt = System.currentTimeMillis(),
                     )
                 )

@@ -1,6 +1,6 @@
 {
-  "name": "FreshShelf",
-  "description": "Smart inventory expiry management for small shops with local Demo mode login, role-based workspaces, and on-device Room storage.",
+  "name": "ShelfKeep",
+  "description": "Smart inventory and expiry tracking for shops, pharmacies, restaurants, and homes with barcode scanning, alerts, and local storage.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

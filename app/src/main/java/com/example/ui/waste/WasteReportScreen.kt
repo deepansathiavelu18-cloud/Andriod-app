@@ -390,7 +390,7 @@ private fun WasteKpiCard(
             )
             Text(
                 text = value,
-                style = MaterialTheme.typography.headlineMedium.copy(
+                style = MaterialTheme.typography.titleLarge.copy(
                     fontFamily = JetBrainsMono,
                     fontWeight = FontWeight.Bold,
                 ),
@@ -400,6 +400,7 @@ private fun WasteKpiCard(
                     MaterialTheme.colorScheme.onSurface
                 },
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

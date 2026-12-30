@@ -94,11 +94,17 @@ interface BatchDao {
     )
     fun observeAvailableBatches(shop: String): Flow<List<ActiveBatchOption>>
 
+    @Query("SELECT * FROM batches WHERE product_id = :productId")
+    suspend fun getBatchesForProduct(productId: String): List<BatchEntity>
+
     @Query("SELECT * FROM batches WHERE id = :batchId LIMIT 1")
     suspend fun getById(batchId: String): BatchEntity?
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(batch: BatchEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(batches: List<BatchEntity>)
 
     @Update
     suspend fun update(batch: BatchEntity)
@@ -139,6 +145,52 @@ interface MovementDao {
         endMillis: Long,
     ): Flow<List<WasteEntryRow>>
 
+    @Query("SELECT * FROM movements WHERE batch_id = :batchId ORDER BY created_at DESC")
+    suspend fun getMovementsForBatch(batchId: String): List<MovementEntity>
+
+    @Query("SELECT * FROM movements WHERE batch_id IN (:batchIds) ORDER BY created_at DESC")
+    suspend fun getMovementsForBatches(batchIds: List<String>): List<MovementEntity>
+
+    @Query(
+        """
+        SELECT m.* FROM movements m
+        INNER JOIN batches b ON b.id = m.batch_id
+        WHERE b.product_id = :productId
+        ORDER BY m.created_at DESC
+        """
+    )
+    fun observeMovementsForProduct(productId: String): Flow<List<MovementEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(movement: MovementEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(movements: List<MovementEntity>)
+}
+
+@Dao
+interface ShoppingListDao {
+    @Query("SELECT * FROM shopping_items WHERE shop = :shop ORDER BY is_checked ASC, updated_at DESC")
+    fun observeByShop(shop: String): Flow<List<ShoppingListItemEntity>>
+
+    @Query("SELECT * FROM shopping_items WHERE shop = :shop")
+    suspend fun getAllByShop(shop: String): List<ShoppingListItemEntity>
+
+    @Query("SELECT * FROM shopping_items WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): ShoppingListItemEntity?
+
+    @Query("SELECT * FROM shopping_items WHERE shop = :shop AND product_id = :productId AND is_checked = 0 LIMIT 1")
+    suspend fun findUncheckedByProduct(shop: String, productId: String): ShoppingListItemEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: ShoppingListItemEntity)
+
+    @Update
+    suspend fun update(item: ShoppingListItemEntity)
+
+    @Query("DELETE FROM shopping_items WHERE id = :id")
+    suspend fun deleteById(id: String)
+
+    @Query("DELETE FROM shopping_items WHERE shop = :shop AND is_checked = 1")
+    suspend fun clearChecked(shop: String)
 }

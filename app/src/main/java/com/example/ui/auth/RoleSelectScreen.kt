@@ -52,6 +52,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.model.UseType
+import com.example.data.model.UseTypeVocabularies
 import com.example.data.model.UserRole
 
 @Composable
@@ -62,8 +64,10 @@ fun RoleSelectScreen(
     onShopChanged: (String) -> Unit,
     onContinue: () -> Unit,
     onBack: () -> Unit,
+    useType: UseType = UseType.SHOP,
 ) {
     BackHandler(enabled = !uiState.isLoading) { onBack() }
+    val vocab = UseTypeVocabularies.forType(useType)
 
     val scrollState = rememberScrollState()
 
@@ -119,7 +123,7 @@ fun RoleSelectScreen(
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 RoleOptionCard(
                     icon = Icons.Rounded.AdminPanelSettings,
-                    title = stringResource(R.string.role_manager_title),
+                    title = stringResource(vocab.managerRoleRes),
                     description = stringResource(R.string.role_manager_desc),
                     selected = uiState.selectedRole == UserRole.MANAGER,
                     enabled = !uiState.isLoading,
@@ -129,7 +133,7 @@ fun RoleSelectScreen(
 
                 RoleOptionCard(
                     icon = Icons.Rounded.Badge,
-                    title = stringResource(R.string.role_staff_title),
+                    title = stringResource(vocab.staffRoleRes),
                     description = stringResource(R.string.role_staff_desc),
                     selected = uiState.selectedRole == UserRole.STAFF,
                     enabled = !uiState.isLoading,
@@ -188,8 +192,8 @@ fun RoleSelectScreen(
                     OutlinedTextField(
                         value = uiState.shopName,
                         onValueChange = onShopChanged,
-                        label = { Text(stringResource(R.string.profile_shop_label)) },
-                        placeholder = { Text(stringResource(R.string.profile_shop_placeholder)) },
+                        label = { Text(stringResource(vocab.workspaceLabelRes)) },
+                        placeholder = { Text(stringResource(vocab.defaultWorkspaceRes)) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Outlined.Storefront,

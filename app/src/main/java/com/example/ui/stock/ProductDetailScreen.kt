@@ -42,6 +42,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,9 +64,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.local.db.BatchEntity
+import com.example.data.local.db.MovementEntity
 import com.example.data.local.db.ProductWithBatches
+import com.example.data.model.MovementType
+import com.example.ui.components.ExpiryStatusBadge
+import com.example.ui.components.ProductThumbnail
 import com.example.ui.theme.JetBrainsMono
+import com.example.ui.theme.LocalStatusColors
+import com.example.util.ExpiryStatusClassifier
 import com.example.util.StockFormatters
+import com.example.util.WasteRiskPrediction
+import com.example.util.WasteRiskPredictor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,15 +86,20 @@ fun ProductDetailScreen(
     onAddBatch: () -> Unit,
     onEditBatch: (BatchEntity) -> Unit,
     onDeleteBatch: (String) -> Unit,
+    movements: List<MovementEntity> = emptyList(),
+    onRecordMovement: (batchId: String, type: MovementType, qtyInput: String, onSuccess: () -> Unit, onError: (String) -> Unit) -> Unit = { _, _, _, ok, _ -> ok() },
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     BackHandler { onBack() }
 
     var showDeleteProductDialog by remember { mutableStateOf(false) }
     var pendingDeleteBatch by remember { mutableStateOf<BatchEntity?>(null) }
+    var movementTargetBatch by remember { mutableStateOf<BatchEntity?>(null) }
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
@@ -207,11 +222,32 @@ fun ProductDetailScreen(
                                 modifier = Modifier.padding(18.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                Text(
-                                    text = product.name,
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
+                                val productStatus = remember(batches) {
+                                    ExpiryStatusClassifier.classifyProduct(batches)
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    ProductThumbnail(
+                                        photoUri = product.photoUri,
+                                        productName = product.name,
+                                        size = 72.dp,
+                                        cornerRadius = 16.dp,
+                                    )
+                                    Column(
+                                        modifier = Modifier.weight(1f),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        ExpiryStatusBadge(info = productStatus)
+                                        Text(
+                                            text = product.name,
+                                            style = MaterialTheme.typography.headlineSmall,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                    }
+                                }
 
                                 MetadataRow(
                                     icon = Icons.Outlined.QrCode2,
@@ -268,6 +304,20 @@ fun ProductDetailScreen(
                                     }
                                 }
                             }
+                        }
+                    }
+
+                    item(key = "prediction_card") {
+                        val nearest = remember(batches) { ExpiryStatusClassifier.nearestBatch(batches) }
+                        if (nearest != null) {
+                            val prediction = remember(batches, movements) {
+                                WasteRiskPredictor.predict(
+                                    quantity = totalQty,
+                                    expiryIso = nearest.expiryDate,
+                                    movements = movements,
+                                )
+                            }
+                            WasteRiskCard(prediction = prediction)
                         }
                     }
 
@@ -337,6 +387,7 @@ fun ProductDetailScreen(
                                 batch = batch,
                                 onEdit = { onEditBatch(batch) },
                                 onDelete = { pendingDeleteBatch = batch },
+                                onRecordMovement = { movementTargetBatch = batch },
                             )
                         }
                     }
@@ -417,6 +468,192 @@ fun ProductDetailScreen(
             },
         )
     }
+
+    movementTargetBatch?.let { target ->
+        RecordMovementDialog(
+            batch = target,
+            onDismiss = { movementTargetBatch = null },
+            onConfirm = { type, qtyInput, onErr ->
+                onRecordMovement(
+                    target.id,
+                    type,
+                    qtyInput,
+                    { movementTargetBatch = null },
+                    onErr,
+                )
+            },
+        )
+    }
+}
+
+@Composable
+private fun WasteRiskCard(prediction: WasteRiskPrediction) {
+    val statusColors = LocalStatusColors.current
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.large)
+            .testTag("waste_risk_card"),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.prediction_title),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                if (prediction is WasteRiskPrediction.Estimate) {
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.prediction_estimate_badge),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                        )
+                    }
+                }
+            }
+
+            when (prediction) {
+                is WasteRiskPrediction.NotEnoughData -> {
+                    Text(
+                        text = stringResource(R.string.prediction_not_enough_data),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.prediction_not_enough_data_detail_format,
+                            prediction.observedDays,
+                            prediction.requiredDays,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                is WasteRiskPrediction.Estimate -> {
+                    val (bg, fg, labelRes) = when {
+                        prediction.riskScore >= 0.5 -> Triple(statusColors.expiredBg, statusColors.expiredFg, R.string.prediction_risk_high)
+                        prediction.riskScore >= 0.2 -> Triple(statusColors.soonBg, statusColors.soonFg, R.string.prediction_risk_medium)
+                        else -> Triple(statusColors.safeBg, statusColors.safeFg, R.string.prediction_risk_low)
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = bg,
+                    ) {
+                        Text(
+                            text = stringResource(labelRes),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = fg,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        )
+                    }
+                    Text(
+                        text = stringResource(
+                            R.string.prediction_estimate_detail_format,
+                            StockFormatters.formatQuantity(prediction.estimatedLeftover),
+                            StockFormatters.formatQuantity(prediction.averageDailySales),
+                            prediction.observedDays,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecordMovementDialog(
+    batch: BatchEntity,
+    onDismiss: () -> Unit,
+    onConfirm: (type: MovementType, qtyInput: String, onError: (String) -> Unit) -> Unit,
+) {
+    val options = remember {
+        listOf(
+            MovementType.SOLD to R.string.movement_type_sold,
+            MovementType.USED to R.string.movement_type_used,
+            MovementType.RETURNED to R.string.movement_type_returned,
+            MovementType.WASTED to R.string.movement_type_wasted,
+            MovementType.STOCK_IN to R.string.movement_type_stock_in,
+        )
+    }
+    var selectedType by remember { mutableStateOf(MovementType.SOLD) }
+    var qtyText by remember { mutableStateOf("1") }
+    var errorMsg by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.movement_dialog_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = "${batch.batchNumber ?: stringResource(R.string.batch_no_number)} · Qty ${StockFormatters.formatQuantity(batch.quantity)}",
+                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMono),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    options.forEach { (type, labelRes) ->
+                        androidx.compose.material3.FilterChip(
+                            selected = selectedType == type,
+                            onClick = {
+                                selectedType = type
+                                errorMsg = null
+                            },
+                            label = { Text(stringResource(labelRes)) },
+                        )
+                    }
+                }
+                androidx.compose.material3.OutlinedTextField(
+                    value = qtyText,
+                    onValueChange = { raw ->
+                        qtyText = raw.filter { it.isDigit() || it == '.' }.take(10)
+                        errorMsg = null
+                    },
+                    label = { Text(stringResource(R.string.movement_quantity_label)) },
+                    isError = errorMsg != null,
+                    supportingText = errorMsg?.let { { Text(it) } },
+                    singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal,
+                    ),
+                    modifier = Modifier.fillMaxWidth().testTag("movement_qty_input"),
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onConfirm(selectedType, qtyText) { msg -> errorMsg = msg }
+                },
+                modifier = Modifier.testTag("movement_confirm_button"),
+            ) {
+                Text(stringResource(R.string.ok_button))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel_button))
+            }
+        },
+    )
 }
 
 @Composable
@@ -424,6 +661,7 @@ private fun BatchCard(
     batch: BatchEntity,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onRecordMovement: () -> Unit = {},
 ) {
     Surface(
         shape = MaterialTheme.shapes.large,
@@ -448,7 +686,14 @@ private fun BatchCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    val batchStatus = remember(batch.expiryDate) {
+                        ExpiryStatusClassifier.classifyDate(batch.expiryDate)
+                    }
+                    ExpiryStatusBadge(info = batchStatus)
                     Text(
                         text = batch.batchNumber?.takeIf { it.isNotBlank() }
                             ?: stringResource(R.string.batch_no_number),
@@ -531,6 +776,13 @@ private fun BatchCard(
                         )
                     }
                 }
+            }
+
+            androidx.compose.material3.TextButton(
+                onClick = onRecordMovement,
+                modifier = Modifier.testTag("record_movement_button_${batch.id}"),
+            ) {
+                Text(stringResource(R.string.movement_record_button))
             }
         }
     }

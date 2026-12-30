@@ -84,6 +84,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,6 +112,8 @@ import com.example.R
 import com.example.ui.theme.BrandTeal
 import com.example.ui.theme.DarkBrand
 import com.example.ui.theme.SurfaceCard
+import com.example.util.BarcodeValidationResult
+import com.example.util.BarcodeValidator
 import com.example.util.HapticsHelper
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
@@ -159,6 +162,7 @@ fun BarcodeScannerScreen(
 
     var isProcessingPhoto by remember { mutableStateOf(false) }
     var photoMessage by remember { mutableStateOf<String?>(null) }
+    var invalidCheckDigit by remember { mutableStateOf<BarcodeValidationResult.InvalidCheckDigit?>(null) }
     var pendingCaptureFile by remember { mutableStateOf<File?>(null) }
 
     val deliverResult: (String) -> Unit = remember(context, onBarcodeScanned) {
@@ -170,16 +174,32 @@ fun BarcodeScannerScreen(
         }
     }
 
+    val handleDecodedResult: (BarcodeValidationResult) -> Unit = remember(deliverResult) {
+        { result ->
+            when (result) {
+                is BarcodeValidationResult.Valid -> {
+                    invalidCheckDigit = null
+                    deliverResult(result.code)
+                }
+                is BarcodeValidationResult.InvalidCheckDigit -> {
+                    // Reject invalid EAN/UPC check digit and prompt user to rescan.
+                    invalidCheckDigit = result
+                }
+            }
+        }
+    }
+
     val decodeFromUri: (Uri, File?) -> Unit = { uri, tempFile ->
         isProcessingPhoto = true
         photoMessage = null
+        invalidCheckDigit = null
         runCatching {
             val image = InputImage.fromFilePath(context, uri)
             barcodeScanner.process(image)
                 .addOnSuccessListener { barcodes ->
-                    val decoded = extractFirstBarcode(barcodes)
-                    if (decoded != null) {
-                        deliverResult(decoded)
+                    val validation = extractFirstValidatedBarcode(barcodes)
+                    if (validation != null) {
+                        handleDecodedResult(validation)
                     } else {
                         photoMessage = context.getString(R.string.scanner_photo_not_found)
                     }
@@ -278,9 +298,12 @@ fun BarcodeScannerScreen(
             CameraBarcodePreview(
                 barcodeScanner = barcodeScanner,
                 scanHandled = scanHandled,
+                pauseLiveScan = invalidCheckDigit != null,
                 photoMessage = photoMessage,
+                invalidCheckDigit = invalidCheckDigit,
                 onDismissPhotoMessage = { photoMessage = null },
-                onBarcodeDecoded = deliverResult,
+                onDismissInvalidBarcode = { invalidCheckDigit = null },
+                onBarcodeResult = handleDecodedResult,
                 onTakePhoto = launchCameraPhoto,
                 onPickPhoto = launchPickPhoto,
                 onManualEntry = onManualEntry,
@@ -342,9 +365,12 @@ fun BarcodeScannerScreen(
 private fun CameraBarcodePreview(
     barcodeScanner: BarcodeScanner,
     scanHandled: AtomicBoolean,
+    pauseLiveScan: Boolean,
     photoMessage: String?,
+    invalidCheckDigit: BarcodeValidationResult.InvalidCheckDigit?,
     onDismissPhotoMessage: () -> Unit,
-    onBarcodeDecoded: (String) -> Unit,
+    onDismissInvalidBarcode: () -> Unit,
+    onBarcodeResult: (BarcodeValidationResult) -> Unit,
     onTakePhoto: () -> Unit,
     onPickPhoto: () -> Unit,
     onManualEntry: () -> Unit,
@@ -352,6 +378,7 @@ private fun CameraBarcodePreview(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val currentPauseLiveScan by rememberUpdatedState(pauseLiveScan)
 
     var camera by remember { mutableStateOf<Camera?>(null) }
     var hasFlashUnit by remember { mutableStateOf(false) }
@@ -442,15 +469,19 @@ private fun CameraBarcodePreview(
                         CaptureRequest.CONTROL_AF_MODE,
                         CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE,
                     )
-                    val imageAnalysis = analysisBuilder.build().also { analysis ->
-                        analysis.setAnalyzer(cameraExecutor) { imageProxy ->
+                    val analysis = analysisBuilder.build().also { imageAnalysis ->
+                        imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
+                            if (currentPauseLiveScan) {
+                                imageProxy.close()
+                                return@setAnalyzer
+                            }
                             processBarcodeFrame(
                                 imageProxy = imageProxy,
                                 scanner = barcodeScanner,
                                 scanHandled = scanHandled,
-                                onDecoded = { code ->
+                                onValidated = { result ->
                                     mainExecutor.execute {
-                                        onBarcodeDecoded(code)
+                                        onBarcodeResult(result)
                                     }
                                 },
                             )
@@ -462,7 +493,7 @@ private fun CameraBarcodePreview(
                         lifecycleOwner,
                         CameraSelector.DEFAULT_BACK_CAMERA,
                         preview,
-                        imageAnalysis,
+                        analysis,
                     )
                     camera = boundCamera
                     hasFlashUnit = boundCamera.cameraInfo.hasFlashUnit()
@@ -624,9 +655,83 @@ private fun CameraBarcodePreview(
             }
         }
 
+        // Invalid check-digit rescan prompt
+        AnimatedVisibility(
+            visible = invalidCheckDigit != null,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(horizontal = 24.dp),
+        ) {
+            invalidCheckDigit?.let { bad ->
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 6.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 400.dp)
+                        .border(
+                            width = 1.5.dp,
+                            color = MaterialTheme.colorScheme.error,
+                            shape = MaterialTheme.shapes.large,
+                        )
+                        .testTag("scanner_invalid_barcode_card"),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.scanner_invalid_check_digit_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.scanner_invalid_check_digit_body_format,
+                                bad.code,
+                                bad.formatLabel,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Button(
+                                onClick = onDismissInvalidBarcode,
+                                shape = MaterialTheme.shapes.medium,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("scanner_rescan_button"),
+                            ) {
+                                Text(stringResource(R.string.scanner_rescan_button))
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    onDismissInvalidBarcode()
+                                    onManualEntry()
+                                },
+                                shape = MaterialTheme.shapes.medium,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp),
+                            ) {
+                                Text(stringResource(R.string.scanner_manual_entry_button))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // 10-second timeout tips card
         AnimatedVisibility(
-            visible = showTimeoutTips && cameraError == null,
+            visible = showTimeoutTips && invalidCheckDigit == null && cameraError == null,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -1014,7 +1119,7 @@ private fun processBarcodeFrame(
     imageProxy: ImageProxy,
     scanner: BarcodeScanner,
     scanHandled: AtomicBoolean,
-    onDecoded: (String) -> Unit,
+    onValidated: (BarcodeValidationResult) -> Unit,
 ) {
     if (scanHandled.get()) {
         imageProxy.close()
@@ -1029,9 +1134,9 @@ private fun processBarcodeFrame(
     val inputImage = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
     scanner.process(inputImage)
         .addOnSuccessListener { barcodes ->
-            val rawValue = extractFirstBarcode(barcodes)
-            if (rawValue != null) {
-                onDecoded(rawValue)
+            val result = extractFirstValidatedBarcode(barcodes)
+            if (result != null) {
+                onValidated(result)
             }
         }
         .addOnCompleteListener {
@@ -1039,12 +1144,15 @@ private fun processBarcodeFrame(
         }
 }
 
-private fun extractFirstBarcode(barcodes: List<Barcode>): String? =
-    barcodes
-        .asSequence()
-        .mapNotNull { it.rawValue }
-        .map { it.trimStart('\u001D').trim() }
-        .firstOrNull { it.isNotBlank() }
+private fun extractFirstValidatedBarcode(barcodes: List<Barcode>): BarcodeValidationResult? {
+    for (barcode in barcodes) {
+        val raw = barcode.rawValue?.trimStart('\u001D')?.trim().orEmpty()
+        if (raw.isNotBlank()) {
+            return BarcodeValidator.validate(raw, barcode.format)
+        }
+    }
+    return null
+}
 
 @Composable
 private fun PermissionDeniedContent(

@@ -15,10 +15,18 @@ enum class UserRole(val wireValue: String) {
 }
 
 enum class MovementType(val wireValue: String) {
+    STOCK_IN("stock_in"),
     SOLD("sold"),
     USED("used"),
     RETURNED("returned"),
     WASTED("wasted"),
+    ADJUSTMENT_IN("adjustment_in"),
+    ADJUSTMENT_OUT("adjustment_out");
+
+    companion object {
+        fun fromWire(value: String?): MovementType? =
+            entries.firstOrNull { it.wireValue.equals(value, ignoreCase = true) }
+    }
 }
 
 enum class ExpiryBucket(val wireValue: String) {

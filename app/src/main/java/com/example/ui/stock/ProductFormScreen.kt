@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -57,9 +58,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.ui.auth.InlineErrorCard
+import com.example.ui.components.ProductPhotoPickerRow
 import com.example.ui.theme.JetBrainsMono
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -71,6 +74,8 @@ fun ProductFormScreen(
     onBarcodeChanged: (String) -> Unit,
     onCategoryChanged: (String) -> Unit,
     onSupplierChanged: (String) -> Unit,
+    onMinQtyChanged: (String) -> Unit = {},
+    onPhotoChanged: (String?) -> Unit = {},
     onSave: () -> Unit,
     onDelete: (() -> Unit)? = null,
     onBack: () -> Unit,
@@ -141,6 +146,12 @@ fun ProductFormScreen(
                         modifier = Modifier.padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
+                        ProductPhotoPickerRow(
+                            photoUri = formState.photoUri,
+                            productName = formState.name,
+                            onPhotoChanged = onPhotoChanged,
+                        )
+
                         OutlinedTextField(
                             value = formState.name,
                             onValueChange = onNameChanged,
@@ -188,7 +199,15 @@ fun ProductFormScreen(
                             supportingText = {
                                 Text(
                                     text = formState.barcodeError
+                                        ?: formState.barcodeWarning
                                         ?: stringResource(R.string.product_barcode_helper),
+                                    color = if (formState.barcodeError != null) {
+                                        MaterialTheme.colorScheme.error
+                                    } else if (formState.barcodeWarning != null) {
+                                        com.example.ui.theme.LocalStatusColors.current.soonFg
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
                                 )
                             },
                             textStyle = MaterialTheme.typography.bodyLarge.copy(
@@ -243,13 +262,47 @@ fun ProductFormScreen(
                             enabled = !formState.isSaving,
                             keyboardOptions = KeyboardOptions(
                                 capitalization = KeyboardCapitalization.Words,
+                                imeAction = ImeAction.Next,
+                            ),
+                            shape = MaterialTheme.shapes.medium,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("product_supplier_input"),
+                        )
+
+                        OutlinedTextField(
+                            value = formState.minQuantity,
+                            onValueChange = onMinQtyChanged,
+                            label = { Text(stringResource(R.string.product_min_qty_label)) },
+                            placeholder = { Text(stringResource(R.string.product_min_qty_placeholder)) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.NotificationsActive,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                            },
+                            isError = formState.minQuantityError != null,
+                            supportingText = {
+                                Text(
+                                    text = formState.minQuantityError
+                                        ?: stringResource(R.string.product_min_qty_helper),
+                                )
+                            },
+                            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = JetBrainsMono,
+                            ),
+                            singleLine = true,
+                            enabled = !formState.isSaving,
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Decimal,
                                 imeAction = ImeAction.Done,
                             ),
                             keyboardActions = KeyboardActions(onDone = { onSave() }),
                             shape = MaterialTheme.shapes.medium,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("product_supplier_input"),
+                                .testTag("product_min_qty_input"),
                         )
                     }
                 }

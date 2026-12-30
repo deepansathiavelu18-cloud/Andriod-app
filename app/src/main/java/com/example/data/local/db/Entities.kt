@@ -40,6 +40,8 @@ data class ProductEntity(
     val category: String = "",
     val supplier: String = "",
     @ColumnInfo(name = "avg_daily_sales") val avgDailySales: Double = 0.0,
+    @ColumnInfo(name = "min_quantity") val minQuantity: Double? = null,
+    @ColumnInfo(name = "photo_uri") val photoUri: String? = null,
     val shop: String,
     @ColumnInfo(name = "created_at") val createdAt: Long = System.currentTimeMillis(),
     @ColumnInfo(name = "updated_at") val updatedAt: Long = System.currentTimeMillis(),
@@ -112,4 +114,33 @@ data class ProductWithBatches(
         entityColumn = "product_id",
     )
     val batches: List<BatchEntity>,
+)
+
+@Entity(
+    tableName = "shopping_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = ProductEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["product_id"],
+            onDelete = ForeignKey.SET_NULL,
+        ),
+    ],
+    indices = [
+        Index(value = ["shop", "is_checked"]),
+        Index(value = ["product_id"]),
+    ],
+)
+data class ShoppingListItemEntity(
+    @PrimaryKey val id: String,
+    @ColumnInfo(name = "product_id") val productId: String? = null,
+    val name: String,
+    @ColumnInfo(name = "quantity_needed") val quantityNeeded: Double = 1.0,
+    val note: String = "",
+    @ColumnInfo(name = "is_checked") val isChecked: Boolean = false,
+    @ColumnInfo(name = "is_auto_added") val isAutoAdded: Boolean = false,
+    @ColumnInfo(name = "auto_reason") val autoReason: String? = null, // "out" or "low"
+    val shop: String,
+    @ColumnInfo(name = "created_at") val createdAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(name = "updated_at") val updatedAt: Long = System.currentTimeMillis(),
 )
