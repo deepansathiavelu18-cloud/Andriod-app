@@ -1,0 +1,196 @@
+<resources>
+    <string name="app_name">FreshShelf</string>
+    <string name="tagline">Smart Inventory Expiry</string>
+
+    <!-- Demo Mode -->
+    <string name="demo_mode_label">Demo mode</string>
+    <string name="demo_mode_login_note">Local device login only · No SMS sent · Data stays on this device.</string>
+    <string name="demo_otp_hint">Test code: 123456 (no SMS is sent in Demo mode)</string>
+    <string name="cd_demo_badge">Demo mode indicator</string>
+
+    <!-- Phone Login -->
+    <string name="login_title">Sign in with phone</string>
+    <string name="login_subtitle">Enter a 10-digit mobile number to continue to the OTP screen.</string>
+    <string name="phone_number_label">10-digit mobile number</string>
+    <string name="phone_number_placeholder">9876543210</string>
+    <string name="phone_digit_counter_format">%1$d / 10 digits</string>
+    <string name="continue_to_otp_button">Continue to OTP</string>
+    <string name="error_invalid_phone">Enter a valid 10-digit mobile number.</string>
+
+    <!-- OTP Verification -->
+    <string name="otp_title">Enter verification code</string>
+    <string name="otp_subtitle_format">Enter the 6-digit test code for %1$s</string>
+    <string name="otp_label">6-digit code</string>
+    <string name="verify_otp_button">Verify &amp; Continue</string>
+    <string name="verifying_otp_button">Verifying…</string>
+    <string name="change_number_button">Change number</string>
+    <string name="error_invalid_otp">Invalid code. In Demo mode, enter 123456.</string>
+
+    <!-- Role Selection -->
+    <string name="role_select_title">Choose your role</string>
+    <string name="role_select_subtitle">Pick how you want to test the shop workspace on this device.</string>
+    <string name="role_manager_title">Manager</string>
+    <string name="role_manager_desc">Manager session for stock entry on this device.</string>
+    <string name="role_staff_title">Staff</string>
+    <string name="role_staff_desc">Staff session for stock entry on this device.</string>
+    <string name="profile_name_label">Your name (optional)</string>
+    <string name="profile_name_placeholder_manager">Demo Manager</string>
+    <string name="profile_name_placeholder_staff">Demo Staff</string>
+    <string name="profile_shop_label">Shop name (optional)</string>
+    <string name="profile_shop_placeholder">Corner Fresh Mart</string>
+    <string name="enter_workspace_button">Enter Workspace</string>
+    <string name="saving_profile_button">Signing in…</string>
+
+    <!-- Session Checking -->
+    <string name="checking_session">Restoring local session…</string>
+
+    <!-- Common -->
+    <string name="logout_button">Log out</string>
+    <string name="save_button">Save</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="edit_button">Edit</string>
+    <string name="delete_button">Delete</string>
+    <string name="confirm_button">Confirm</string>
+    <string name="ok_button">OK</string>
+    <string name="role_manager">Manager</string>
+    <string name="role_staff">Staff</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_app_logo">FreshShelf logo</string>
+    <string name="cd_role_badge">Account role badge</string>
+    <string name="cd_phone_icon">Phone</string>
+    <string name="cd_shop_icon">Shop</string>
+    <string name="cd_person_icon">Person</string>
+    <string name="cd_sign_out">Log out</string>
+    <string name="cd_selected_role">Selected role</string>
+    <string name="cd_add_product">Add product</string>
+    <string name="cd_add_batch">Add batch</string>
+    <string name="cd_edit_product">Edit product</string>
+    <string name="cd_delete_product">Delete product</string>
+    <string name="cd_edit_batch">Edit batch</string>
+    <string name="cd_delete_batch">Delete batch</string>
+    <string name="cd_calendar">Pick expiry date</string>
+    <string name="cd_empty_products">No products yet</string>
+    <string name="cd_empty_batches">No batches yet</string>
+
+    <!-- Phase 1: Stock Entry (Products) -->
+    <string name="products_title">Products</string>
+    <string name="products_summary_format">%1$d products · %2$d batches</string>
+    <string name="products_empty_title">No products yet</string>
+    <string name="products_empty_subtitle">Add your first product manually to start recording stock batches on this device.</string>
+    <string name="add_product_button">Add Product</string>
+    <string name="edit_product_title">Edit Product</string>
+    <string name="new_product_title">New Product</string>
+    <string name="product_name_label">Product name *</string>
+    <string name="product_name_placeholder">e.g. Whole Milk 1L</string>
+    <string name="product_barcode_label">Barcode (optional)</string>
+    <string name="product_barcode_placeholder">Type barcode manually</string>
+    <string name="product_barcode_helper">Barcode is typed manually for now.</string>
+    <string name="product_category_label">Category (optional)</string>
+    <string name="product_category_placeholder">e.g. Dairy</string>
+    <string name="product_supplier_label">Supplier (optional)</string>
+    <string name="product_supplier_placeholder">e.g. Valley Creamery</string>
+    <string name="save_product_button">Save Product</string>
+    <string name="delete_product_button">Delete Product</string>
+    <string name="delete_product_dialog_title">Delete product?</string>
+    <string name="delete_product_dialog_message_format">Delete \"%1$s\" and its %2$d batch(es)? This cannot be undone.</string>
+    <string name="product_no_barcode">No barcode</string>
+    <string name="product_batch_count_format">%1$d batch(es)</string>
+    <string name="product_total_qty_format">Qty %1$s</string>
+    <string name="product_not_found">Product not found.</string>
+
+    <!-- Phase 1: Stock Entry (Batches) -->
+    <string name="batches_section_title">Batches</string>
+    <string name="batches_empty_title">No batches recorded</string>
+    <string name="batches_empty_subtitle">Add a batch with its expiry date and quantity.</string>
+    <string name="add_batch_button">Add Batch</string>
+    <string name="new_batch_title">New Batch</string>
+    <string name="edit_batch_title">Edit Batch</string>
+    <string name="batch_number_label">Batch number (optional)</string>
+    <string name="batch_number_placeholder">e.g. B-2026-01</string>
+    <string name="batch_no_number">No batch #</string>
+    <string name="batch_expiry_label">Expiry date *</string>
+    <string name="batch_expiry_placeholder">Select expiry date</string>
+    <string name="batch_quantity_label">Quantity *</string>
+    <string name="batch_quantity_placeholder">0</string>
+    <string name="batch_quantity_helper">Must be 0 or greater.</string>
+    <string name="batch_location_label">Location (optional)</string>
+    <string name="batch_location_placeholder">e.g. Chiller A, Shelf 2</string>
+    <string name="batch_cost_label">Cost (optional)</string>
+    <string name="batch_cost_placeholder">0.00</string>
+    <string name="save_batch_button">Save Batch</string>
+    <string name="delete_batch_button">Delete Batch</string>
+    <string name="delete_batch_dialog_title">Delete batch?</string>
+    <string name="delete_batch_dialog_message_format">Delete batch \"%1$s\" (expiry %2$s)? This cannot be undone.</string>
+    <string name="batch_expiry_prefix_format">Exp %1$s</string>
+    <string name="batch_location_prefix_format">Loc: %1$s</string>
+    <string name="batch_cost_prefix_format">Cost: %1$s</string>
+    <string name="saving_label">Saving…</string>
+
+    <!-- Barcode Scanner -->
+    <string name="scan_button">Scan</string>
+    <string name="scanner_title">Scan barcode</string>
+    <string name="scanner_instruction">Align a barcode inside the frame</string>
+    <string name="scanner_supported_formats">EAN-13 · EAN-8 · UPC-A · UPC-E · Code 128 · QR · GS1 DataMatrix</string>
+    <string name="scanner_manual_entry_button">Enter manually</string>
+    <string name="scanner_permission_title">Camera permission needed</string>
+    <string name="scanner_permission_body">Camera access is used to scan product barcodes so you can quickly open existing items or add new ones. You can still type barcodes manually without camera access.</string>
+    <string name="scanner_permission_grant_button">Allow camera</string>
+    <string name="scanner_open_settings_button">Open settings</string>
+    <string name="scanner_camera_error">Could not start the camera on this device. You can enter the barcode manually instead.</string>
+    <string name="cd_scan_barcode">Scan barcode</string>
+    <string name="cd_close_scanner">Close scanner</string>
+    <string name="cd_torch_on">Turn flashlight on</string>
+    <string name="cd_torch_off">Turn flashlight off</string>
+    <string name="cd_camera_permission">Camera permission</string>
+    <string name="scanner_autofocus_hint">Auto-reading · Tap to focus</string>
+    <string name="scanner_timeout_title">Still looking for a barcode</string>
+    <string name="scanner_timeout_tip_distance">• Move 10–20 cm away from the label</string>
+    <string name="scanner_timeout_tip_steady">• Hold the phone steady and flatten glare</string>
+    <string name="scanner_timeout_tip_torch">• Turn on the torch in low light</string>
+    <string name="scanner_turn_on_torch_button">Turn on torch</string>
+    <string name="scanner_take_photo_button">Camera photo</string>
+    <string name="scanner_pick_photo_button">From gallery</string>
+    <string name="scanner_photo_processing">Reading barcode from photo…</string>
+    <string name="scanner_photo_not_found">No barcode found in that photo. Move 10–20 cm away, hold steady, or enter it manually.</string>
+    <string name="scanner_photo_error">Could not read that photo. Please try another photo or enter the barcode manually.</string>
+    <string name="scanner_dismiss_button">Keep scanning</string>
+
+    <!-- Expiry Date Scanner -->
+    <string name="scan_expiry_date_button">Scan date</string>
+    <string name="expiry_scanner_title">Scan expiry date</string>
+    <string name="expiry_scanner_instruction">Align the printed expiry or MFG date inside the box, then tap Read Date</string>
+    <string name="expiry_scanner_formats_hint">DD/MM/YYYY · MM/YYYY · Best before N months from manufacture</string>
+    <string name="expiry_read_date_button">Read date</string>
+    <string name="expiry_reading_label">Reading text…</string>
+    <string name="expiry_type_manually_button">Type manually</string>
+    <string name="expiry_confirm_title">Confirm expiry date</string>
+    <string name="expiry_confirm_use_button">Use this date</string>
+    <string name="expiry_rescan_button">Rescan</string>
+    <string name="expiry_detected_text_label">Detected text</string>
+    <string name="expiry_rule_label">How it was read</string>
+    <string name="expiry_unclear_title">Date unclear</string>
+    <string name="expiry_unclear_default">Could not read a clear expiry date. Please type it manually.</string>
+    <string name="expiry_permission_body">Camera access is used to read printed expiry dates. You can still type or pick the date manually without camera access.</string>
+    <string name="cd_scan_expiry_date">Scan expiry date</string>
+
+    <!-- Waste Report -->
+    <string name="waste_report_title">Waste Report</string>
+    <string name="waste_total_qty_label">Wasted quantity</string>
+    <string name="waste_total_cost_label">Wasted cost</string>
+    <string name="waste_top_products_title">Top 5 Wasted Products</string>
+    <string name="waste_entries_title">Recorded Waste Entries</string>
+    <string name="waste_empty_title">No waste recorded this month</string>
+    <string name="waste_empty_subtitle">Tap Log waste to record expired or damaged stock from a batch.</string>
+    <string name="waste_missing_cost_note">Some wasted batches had no cost entered and count as 0.00.</string>
+    <string name="waste_log_button">Log waste</string>
+    <string name="waste_dialog_title">Log wasted stock</string>
+    <string name="waste_select_batch_label">Select batch</string>
+    <string name="waste_quantity_label">Quantity wasted *</string>
+    <string name="waste_no_batches_available">Add a product batch with quantity greater than 0 before logging waste.</string>
+    <string name="waste_save_button">Record waste</string>
+    <string name="waste_entry_qty_cost_format">Qty %1$s · Cost %2$s</string>
+    <string name="waste_product_entries_format">%1$d entry(ies)</string>
+    <string name="cd_waste_report">Open waste report</string>
+    <string name="cd_previous_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
+</resources>
